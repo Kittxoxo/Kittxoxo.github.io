@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alpha Foxes Photobooth</title>
+<meta name="theme-color" content="#ff6a13">
+<link rel="icon" href="assets/badge.png">
+<style>
+  @font-face{font-family:'Anton';src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Caveat';src:url(assets/fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+  :root{
+    --o1:#ff6a13; --o2:#ff8c42; --o3:#ffb066; --cream:#fff4e6; --ink:#3a1600;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;color:#fff;overflow:hidden;
+    background-color:var(--o1);
+    background-image:
+      linear-gradient(45deg,var(--o2) 25%,transparent 25%,transparent 75%,var(--o2) 75%),
+      linear-gradient(45deg,var(--o2) 25%,transparent 25%,transparent 75%,var(--o2) 75%);
+    background-size:120px 120px;background-position:0 0,60px 60px;
+  }
+  body::before{ /* soft grain + vignette */
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 50%,rgba(120,30,0,.35));
+  }
+  .app{position:relative;height:100%;display:grid;grid-template-columns:1fr auto;gap:28px;padding:24px 28px}
+  header.brand{position:absolute;top:18px;left:28px;display:flex;align-items:center;gap:12px;z-index:5}
+  header.brand img{width:54px;height:54px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+  header.brand h1{font-family:'Anton',sans-serif;font-weight:400;font-size:34px;letter-spacing:1px;line-height:1;
+    -webkit-text-stroke:2px var(--o1);paint-order:stroke fill;text-shadow:0 3px 0 rgba(120,30,0,.35)}
+  header.brand small{display:block;font-family:'Caveat',cursive;font-size:22px;line-height:1;margin-top:2px;opacity:.95}
+
+  /* ---------- camera stage ---------- */
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px;min-width:0}
+  .cam{
+    position:relative;width:100%;max-width:min(1100px,calc((100vh - 270px) * 395 / 230));aspect-ratio:395/230;border-radius:22px;overflow:hidden;
+    background:#2a1000;border:10px solid var(--cream);box-shadow:0 18px 40px rgba(90,20,0,.45);
+  }
+  .cam video{width:100%;height:100%;object-fit:cover;display:block}
+  .cam video.mirror{transform:scaleX(-1)}
+  .cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;font-weight:700;font-size:20px;background:#2a1000}
+  .cam .msg.hidden{display:none}
+  .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+    font-family:'Anton',sans-serif;font-size:min(34vh,260px);color:#fff;-webkit-text-stroke:8px var(--o1);paint-order:stroke fill;
+    text-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0}
+  .count.pop{animation:pop 1s ease-out}
+  @keyframes pop{0%{opacity:0;transform:scale(1.6)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+  .shotlabel{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--o1);padding:6px 18px;border-radius:999px;font-weight:800;font-size:18px;opacity:0;transition:opacity .2s}
+  .shotlabel.show{opacity:1}
+  .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+  .flash.go{animation:flash .45s ease-out}
+  @keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+  .controls{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+  .btn{
+    font-family:inherit;font-weight:800;border:none;cursor:pointer;border-radius:999px;
+    padding:12px 22px;font-size:16px;color:var(--ink);background:var(--cream);
+    box-shadow:0 5px 0 rgba(120,30,0,.35);transition:transform .08s, box-shadow .08s;display:inline-flex;align-items:center;gap:8px
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(120,30,0,.35)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.big{font-size:26px;padding:18px 46px;background:#fff;color:var(--o1);letter-spacing:.5px}
+  .btn.ghost{padding:10px 16px;font-size:15px;background:rgba(255,255,255,.18);color:#fff;box-shadow:0 5px 0 rgba(120,30,0,.25)}
+  select.btn{appearance:none;padding-right:22px}
+  .pill{background:var(--o1);color:#fff;border-radius:999px;padding:0 9px;font-size:14px}
+  .hint{margin-top:12px;font-size:14px;opacity:.9}
+  kbd{background:rgba(0,0,0,.2);padding:1px 7px;border-radius:5px;font-family:inherit}
+
+  /* ---------- side strip preview ---------- */
+  .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-top:40px}
+  .mini{
+    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:5% 5%;
+    background:rgba(255,190,120,.55);box-shadow:0 10px 26px rgba(90,20,0,.35);display:flex;flex-direction:column;gap:4%;
+  }
+  .mini .slot{flex:0 0 auto;aspect-ratio:395/230;border-radius:5px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:26px;color:rgba(255,255,255,.85)}
+  .mini .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mini .foot{flex:1;display:flex;align-items:center;justify-content:center}
+  .mini .foot img{height:80%;max-height:70px}
+  .side .lbl{font-family:'Caveat',cursive;font-size:26px}
+
+  /* ---------- result overlay ---------- */
+  .overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;gap:40px;padding:24px;
+    background:rgba(60,15,0,.72);backdrop-filter:blur(6px)}
+  .overlay.show{display:flex}
+  .overlay .strip{height:calc(100vh - 48px);max-width:40vw;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes drop{0%{transform:translateY(-60px) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+  .overlay .panel{display:flex;flex-direction:column;gap:14px;max-width:360px}
+  .overlay h2{font-family:'Anton';font-weight:400;font-size:56px;line-height:1;-webkit-text-stroke:3px var(--o1);paint-order:stroke fill}
+  .overlay p{opacity:.9}
+  .overlay .row{display:flex;flex-wrap:wrap;gap:10px}
+  .timer{font-size:13px;opacity:.75}
+
+  /* ---------- gallery ---------- */
+  .gallery{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:rgba(60,15,0,.9);backdrop-filter:blur(6px);padding:24px 28px}
+  .gallery.show{display:flex}
+  .gallery .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .gallery .top h2{font-family:'Anton';font-weight:400;font-size:38px;margin-right:auto}
+  .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px;align-content:start}
+  .grid figure{position:relative}
+  .grid img{width:100%;border-radius:6px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .grid figcaption{font-size:12px;opacity:.75;margin-top:4px;text-align:center}
+  .grid .del{position:absolute;top:6px;right:6px;border:none;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-weight:800}
+  .empty{opacity:.8;text-align:center;margin-top:60px}
+
+  /* ---------- phones / portrait ---------- */
+  @media (max-width:820px), (orientation:portrait){
+    body{overflow:auto}
+    .app{grid-template-columns:1fr;padding:16px}
+    header.brand{position:relative;top:0;left:0;justify-content:center}
+    header.brand h1{font-size:28px}
+    .stage{padding-top:14px}
+    .cam{border-width:6px;border-radius:16px}
+    .side{display:none}
+    #fsBtn{display:none}
+    .overlay{flex-direction:column;gap:16px;overflow:auto;justify-content:flex-start}
+    .overlay .strip{height:auto;width:min(70vw,320px);max-width:none}
+    .overlay .panel{align-items:center;text-align:center}
+    .overlay .row{justify-content:center}
+    .overlay h2{font-size:42px}
+    .hint.desk{display:none}
+  }
+  @media print{
+    body *{visibility:hidden}
+    #printArea,#printArea *{visibility:visible}
+    #printArea{position:fixed;inset:0;display:flex;justify-content:center}
+    #printArea img{height:100vh}
+  }
+  #printArea{display:none}
+  @media print{#printArea{display:flex}}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+
+<div class="app">
+  <header class="brand">
+    <img src="assets/badge.png" alt="School of Computing Student Council">
+    <div><h1>ALPHA FOXES PHOTOBOOTH</h1><small id="dateLabel">year-end party</small></div>
+  </header>
+
+  <section class="stage">
+    <div class="cam" id="cam">
+      <video id="video" class="mirror" playsinline autoplay muted></video>
+      <div class="msg" id="camMsg">
+        <div>📷 Tap below to turn on the camera</div>
+        <button class="btn big" id="enableBtn">Turn on camera</button>
+      </div>
+      <div class="shotlabel" id="shotLabel">Photo 1 of 4</div>
+      <div class="count" id="count">3</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn big" id="startBtn" disabled>📸 START</button>
+      <select class="btn ghost" id="timerSel" title="Countdown">
+        <option value="3">3s timer</option>
+        <option value="5" selected>5s timer</option>
+        <option value="10">10s timer</option>
+      </select>
+      <button class="btn ghost" id="flipBtn" title="Switch camera">🔄 Switch camera</button>
+      <button class="btn ghost" id="mirrorBtn" title="Mirror">↔️ Mirror: on</button>
+      <button class="btn ghost" id="soundBtn">🔊 Sound: on</button>
+      <button class="btn ghost" id="galleryBtn"><span>🖼️ Gallery</span><span class="pill" id="gCount">0</span></button>
+      <button class="btn ghost" id="fsBtn">⛶ Fullscreen</button>
+    </div>
+    <div class="hint desk">Press <kbd>Space</kbd> to start · 4 photos, one strip · strips are saved in the Gallery on this device</div>
+  </section>
+
+  <aside class="side">
+    <div class="mini" id="mini">
+      <div class="slot">1</div><div class="slot">2</div><div class="slot">3</div><div class="slot">4</div>
+      <div class="foot"><img src="assets/badge.png" alt=""></div>
+    </div>
+    <div class="lbl">your strip ✨</div>
+  </aside>
+</div>
+
+<!-- result -->
+<div class="overlay" id="result">
+  <img class="strip" id="stripImg" alt="Your photo strip">
+  <div class="panel">
+    <h2>LOOKIN' FOXY!</h2>
+    <p>Your strip is saved in the Gallery. Grab a copy:</p>
+    <div class="row">
+      <button class="btn big" id="dlBtn">⬇️ Download</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="shareBtn">📤 Share</button>
+      <button class="btn" id="printBtn">🖨️ Print</button>
+      <button class="btn ghost" id="againBtn">🔁 Take another</button>
+    </div>
+    <div class="timer" id="autoClose"></div>
+  </div>
+</div>
+
+<!-- gallery -->
+<div class="gallery" id="gallery">
+  <div class="top">
+    <h2>GALLERY</h2>
+    <button class="btn" id="zipBtn">⬇️ Download all (ZIP)</button>
+    <button class="btn ghost" id="clearBtn">🗑️ Clear all</button>
+    <button class="btn ghost" id="closeGal">✕ Close</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script src="assets/js/jszip.min.js"></script>
+<script>
+/* =========================================================
+   Alpha Foxes Photobooth — CSC-SOC Year-End Party
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const video = $('video');
+
+/* ---------- strip geometry (designed on a 466 x 1398 grid, like the original strip) ---------- */
+const BASE_W = 466, BASE_H = 1398;
+const OUT_W = 1200;                       // export width in px (height = 3600)
+const S = OUT_W / BASE_W;
+const SLOTS = [88, 340, 592, 844].map(y => ({ x: 36, y, w: 394, h: 230 }));
+const PHOTO_ASPECT = 394 / 230;
+const SHOTS = 4;
+
+const state = {
+  stream: null, facing: 'user', mirror: true, sound: true,
+  busy: false, photos: [], lastBlob: null, lastName: '', autoTimer: null
+};
+
+const badge = new Image();
+badge.src = 'assets/badge.png';
+
+/* ---------- date ---------- */
+function stampDate(d = new Date()){
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}.${p(d.getDate())}.${d.getFullYear()}`;
+}
+$('dateLabel').textContent = `year-end party · ${stampDate()}`;
+
+/* ---------- camera ---------- */
+async function startCamera(){
+  if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+  if (!navigator.mediaDevices?.getUserMedia){
+    showCamMsg('This browser can\'t use the camera. Open the site over https in Chrome or Safari.');
+    return;
+  }
+  try{
+    state.stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }
+    });
+    video.srcObject = state.stream;
+    await video.play();
+    $('camMsg').classList.add('hidden');
+    $('startBtn').disabled = false;
+    applyMirror();
+  }catch(err){
+    console.error(err);
+    showCamMsg('Camera blocked 😿 Allow camera access in the browser bar, then tap retry.', true);
+  }
+}
+function showCamMsg(text, retry){
+  const m = $('camMsg');
+  m.classList.remove('hidden');
+  m.innerHTML = `<div>${text}</div>` + (retry ? '<button class="btn big" id="retryBtn">Retry</button>' : '');
+  if (retry) $('retryBtn').onclick = startCamera;
+  $('startBtn').disabled = true;
+}
+function applyMirror(){
+  video.classList.toggle('mirror', state.mirror);
+  $('mirrorBtn').textContent = `↔️ Mirror: ${state.mirror ? 'on' : 'off'}`;
+}
+
+/* grab the current video frame, center-cropped to the slot aspect */
+function grabFrame(){
+  const vw = video.videoWidth, vh = video.videoHeight;
+  let sw = vw, sh = vw / PHOTO_ASPECT;
+  if (sh > vh){ sh = vh; sw = vh * PHOTO_ASPECT; }
+  const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+  const c = document.createElement('canvas');
+  c.width = Math.round(SLOTS[0].w * S);
+  c.height = Math.round(SLOTS[0].h * S);
+  const ctx = c.getContext('2d');
+  if (state.mirror){ ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c;
+}
+
+/* ---------- sounds (generated, no files needed) ---------- */
+let actx;
+function audio(){ return actx || (actx = new (window.AudioContext || window.webkitAudioContext)()); }
+function beep(freq = 880, dur = .12){
+  if (!state.sound) return;
+  const a = audio(), o = a.createOscillator(), g = a.createGain();
+  o.frequency.value = freq; o.type = 'sine';
+  g.gain.setValueAtTime(.25, a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, a.currentTime + dur);
+  o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+}
+function shutter(){
+  if (!state.sound) return;
+  const a = audio(), len = a.sampleRate * .18, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const s = a.createBufferSource(), g = a.createGain();
+  s.buffer = buf; g.gain.value = .5; s.connect(g).connect(a.destination); s.start();
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- session ---------- */
+async function runSession(){
+  if (state.busy || !state.stream) return;
+  state.busy = true;
+  state.photos = [];
+  resetMini();
+  toggleControls(true);
+  const secs = +$('timerSel').value;
+  const label = $('shotLabel'), count = $('count');
+
+  for (let i = 0; i < SHOTS; i++){
+    label.textContent = `Photo ${i + 1} of ${SHOTS}`;
+    label.classList.add('show');
+    for (let s = secs; s >= 1; s--){
+      count.textContent = s;
+      count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
+      beep(s === 1 ? 1100 : 760);
+      await sleep(1000);
+    }
+    count.classList.remove('pop');
+    const frame = grabFrame();
+    shutter();
+    const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    state.photos.push(frame);
+    fillMini(i, frame);
+    await sleep(i < SHOTS - 1 ? 1300 : 600);
+  }
+  label.classList.remove('show');
+
+  const strip = await drawStrip(state.photos);
+  await showResult(strip);
+  toggleControls(false);
+  state.busy = false;
+}
+function toggleControls(disabled){
+  ['startBtn','timerSel','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = disabled);
+}
+function resetMini(){
+  document.querySelectorAll('#mini .slot').forEach((s, i) => s.innerHTML = i + 1);
+}
+function fillMini(i, canvas){
+  const slot = document.querySelectorAll('#mini .slot')[i];
+  const img = new Image(); img.src = canvas.toDataURL('image/jpeg', .7);
+  slot.innerHTML = ''; slot.appendChild(img);
+}
+
+/* =========================================================
+   STRIP RENDERER — orange checker frame, paws, confetti,
+   date on top, ALPHA [badge] FOXES at the bottom
+   ========================================================= */
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function paw(ctx, x, y, size, rot, alpha){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#ffd9bd';
+  ctx.beginPath(); ctx.ellipse(0, size * .35, size * .48, size * .38, 0, 0, Math.PI * 2); ctx.fill();
+  [[-.55, -.15, .17, .22], [-.2, -.45, .17, .24], [.2, -.45, .17, .24], [.55, -.15, .17, .22]].forEach(([tx, ty, rx, ry]) => {
+    ctx.beginPath(); ctx.ellipse(tx * size, ty * size, rx * size, ry * size, tx * .5, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+}
+
+function stretchedWord(ctx, word, cx, top, height, maxW){
+  // tall condensed white letters with an orange outline, like the original strip
+  // render the stretched word once on its own canvas, then stamp it around itself for an even outline
+  const pad = 8, k = S;                                // work in output pixels
+  const off = document.createElement('canvas');
+  off.width = Math.ceil((maxW + pad * 2) * k); off.height = Math.ceil((height + pad * 2) * k);
+  const o = off.getContext('2d');
+  o.font = `100px Anton, Impact, sans-serif`;
+  const m = o.measureText(word);
+  const capH = m.actualBoundingBoxAscent || 74;
+  o.setTransform((maxW / m.width) * k, 0, 0, (height / capH) * k, (pad + maxW / 2) * k, (pad + height) * k);
+  o.textAlign = 'center'; o.textBaseline = 'alphabetic';
+  o.fillStyle = '#fff'; o.fillText(word, 0, 0);
+
+  const tint = (color) => {
+    const t = document.createElement('canvas'); t.width = off.width; t.height = off.height;
+    const tc = t.getContext('2d'); tc.drawImage(off, 0, 0);
+    tc.globalCompositeOperation = 'source-in'; tc.fillStyle = color; tc.fillRect(0, 0, t.width, t.height);
+    return t;
+  };
+  const orange = tint('#ff5a00'), shadow = tint('rgba(130,35,0,.45)');
+  const x0 = cx - maxW / 2 - pad, y0 = top - pad, w = off.width / k, h = off.height / k;
+  ctx.drawImage(shadow, x0 + 2, y0 + 4, w, h);
+  for (let a = 0; a < 16; a++){
+    const ang = a / 16 * Math.PI * 2;
+    ctx.drawImage(orange, x0 + Math.cos(ang) * 2.6, y0 + Math.sin(ang) * 2.6, w, h);
+  }
+  ctx.drawImage(off, x0, y0, w, h);
+}
+
+async function drawStrip(photos){
+  try{ await document.fonts.load('100px Anton'); await document.fonts.load('600 40px Caveat'); }catch(e){}
+  if (!badge.complete) await new Promise(r => { badge.onload = r; badge.onerror = r; });
+
+  const c = document.createElement('canvas');
+  c.width = OUT_W; c.height = Math.round(BASE_H * S);
+  const ctx = c.getContext('2d');
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const R = rng(20261221);
+
+  /* 1. checkerboard */
+  const sq = 77.6;
+  for (let y = 0; y * sq < BASE_H; y++){
+    for (let x = 0; x * sq < BASE_W; x++){
+      ctx.fillStyle = (x + y) % 2 ? '#ff8a3d' : '#ff6a10';
+      ctx.fillRect(x * sq, y * sq, sq + .5, sq + .5);
+    }
+  }
+  /* soft light sweep */
+  const g = ctx.createLinearGradient(0, 0, BASE_W, BASE_H);
+  g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,20,0,.10)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, BASE_W, BASE_H);
+
+  /* 2. paw prints near the top + a few scattered */
+  [[52, 28, 30, .5], [148, 12, 26, -.3], [345, 14, 28, .4], [430, 46, 30, -.5], [40, 125, 22, .2],
+   [440, 700, 20, -.4], [18, 1040, 18, .6], [452, 1110, 20, -.2]].forEach(([x, y, s, r]) => paw(ctx, x, y, s, r, .85));
+
+  /* 3. translucent panel behind the photos */
+  ctx.save();
+  roundRect(ctx, 17, 60, 432, 1072, 14);
+  ctx.fillStyle = 'rgba(255,186,110,.62)'; ctx.fill();
+  ctx.restore();
+
+  /* 4. bokeh dots */
+  for (let i = 0; i < 26; i++){
+    ctx.globalAlpha = .18 + R() * .2;
+    ctx.fillStyle = '#ffe3a8';
+    ctx.beginPath(); ctx.arc(R() * BASE_W, R() * 140, 3 + R() * 7, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* 5. date */
+  ctx.fillStyle = '#fff7ee';
+  ctx.font = '600 26px Caveat, cursive';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(140,40,0,.35)'; ctx.shadowBlur = 4;
+  ctx.fillText(stampDate(), BASE_W / 2, 36);
+  ctx.shadowBlur = 0;
+
+  /* 6. photos */
+  SLOTS.forEach((s, i) => {
+    ctx.save();
+    ctx.shadowColor = 'rgba(110,30,0,.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    roundRect(ctx, s.x - 3, s.y - 3, s.w + 6, s.h + 6, 7);
+    ctx.fillStyle = '#ffe7cf'; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    roundRect(ctx, s.x, s.y, s.w, s.h, 5); ctx.clip();
+    if (photos[i]) ctx.drawImage(photos[i], s.x, s.y, s.w, s.h);
+    else { ctx.fillStyle = '#5a2a10'; ctx.fillRect(s.x, s.y, s.w, s.h); }
+    ctx.restore();
+  });
+
+  /* 7. confetti squares along the edges */
+  const conf = ['#e8202a', '#ff3b1f', '#ffffff', '#ffd23f', '#ff9f43'];
+  for (let i = 0; i < 70; i++){
+    const side = R();
+    let x, y;
+    if (side < .35){ x = 2 + R() * 30; y = 300 + R() * 1050; }
+    else if (side < .7){ x = BASE_W - 32 + R() * 30; y = 300 + R() * 1050; }
+    else { x = 20 + R() * (BASE_W - 40); y = 1085 + R() * 80; }
+    const s = 2.5 + R() * 5;
+    ctx.globalAlpha = .55 + R() * .45;
+    ctx.fillStyle = conf[Math.floor(R() * conf.length)];
+    ctx.fillRect(x, y, s, s);
+  }
+  ctx.globalAlpha = 1;
+
+  /* 8. footer: ALPHA  [badge]  FOXES */
+  const bc = { x: BASE_W / 2, y: 1252, r: 96 };
+  ctx.save();
+  ctx.shadowColor = 'rgba(110,30,0,.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+  ctx.beginPath(); ctx.arc(bc.x, bc.y, bc.r, 0, Math.PI * 2); ctx.fillStyle = '#ff7a1a'; ctx.fill();
+  ctx.restore();
+  if (badge.naturalWidth) ctx.drawImage(badge, bc.x - bc.r, bc.y - bc.r, bc.r * 2, bc.r * 2);
+
+  stretchedWord(ctx, 'ALPHA', 73, 1168, 150, 116);
+  stretchedWord(ctx, 'FOXES', BASE_W - 73, 1168, 150, 116);
+
+  return c;
+}
+
+/* ---------- result screen ---------- */
+function canvasToBlob(c){ return new Promise(r => c.toBlob(r, 'image/jpeg', .93)); }
+
+async function showResult(canvas){
+  const blob = await canvasToBlob(canvas);
+  const url = URL.createObjectURL(blob);
+  const now = new Date();
+  state.lastBlob = blob;
+  state.lastName = `AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${now.toTimeString().slice(0, 8).replace(/:/g, '')}.jpg`;
+  $('stripImg').src = url;
+  $('printImg').src = url;
+  $('result').classList.add('show');
+  $('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [new File([blob], 'x.jpg', { type: 'image/jpeg' })] })) ? '' : 'none';
+  await saveStrip(state.lastName, blob);
+  startAutoClose();
+}
+function closeResult(){
+  $('result').classList.remove('show');
+  clearInterval(state.autoTimer);
+  resetMini();
+}
+function startAutoClose(){
+  // returns to the camera after 90s so the next group can go (kiosk mode)
+  let left = 90;
+  clearInterval(state.autoTimer);
+  const tick = () => { $('autoClose').textContent = `Back to the camera in ${left}s`; if (left-- <= 0) closeResult(); };
+  tick(); state.autoTimer = setInterval(tick, 1000);
+}
+function download(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- gallery (IndexedDB, stays on this device) ---------- */
+let dbp;
+function db(){
+  return dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('alphafoxes-photobooth', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('strips', { keyPath: 'id', autoIncrement: true });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+}
+async function tx(mode, fn){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction('strips', mode), st = t.objectStore('strips');
+    const out = fn(st);
+    t.oncomplete = () => res(out && out.result !== undefined ? out.result : out);
+    t.onerror = () => rej(t.error);
+  });
+}
+async function saveStrip(name, blob){
+  try{ await tx('readwrite', st => st.add({ name, blob, at: Date.now() })); }catch(e){ console.warn('save failed', e); }
+  refreshCount();
+}
+async function allStrips(){ try{ return await tx('readonly', st => st.getAll()); }catch(e){ return []; } }
+async function refreshCount(){ $('gCount').textContent = (await allStrips()).length; }
+
+async function openGallery(){
+  const items = (await allStrips()).reverse();
+  const grid = $('grid'); grid.innerHTML = '';
+  if (!items.length) grid.innerHTML = '<div class="empty">No strips yet — go take some! 🦊</div>';
+  items.forEach(it => {
+    const fig = document.createElement('figure');
+    const img = new Image(); img.src = URL.createObjectURL(it.blob); img.title = 'Download';
+    img.onclick = () => download(it.blob, it.name);
+    const cap = document.createElement('figcaption');
+    cap.textContent = new Date(it.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.title = 'Delete';
+    del.onclick = async () => { if (confirm('Delete this strip?')){ await tx('readwrite', st => st.delete(it.id)); openGallery(); refreshCount(); } };
+    fig.append(img, cap, del); grid.appendChild(fig);
+  });
+  $('gallery').classList.add('show');
+}
+async function zipAll(){
+  const items = await allStrips();
+  if (!items.length) return alert('No strips yet.');
+  if (!window.JSZip) return alert('ZIP tool didn\'t load (no internet?). Tap each strip to download instead.');
+  $('zipBtn').disabled = true; $('zipBtn').textContent = 'Zipping…';
+  const zip = new JSZip();
+  items.forEach(it => zip.file(it.name, it.blob));
+  const out = await zip.generateAsync({ type: 'blob' });
+  download(out, `AlphaFoxes_Photobooth_${stampDate().replace(/\./g, '-')}.zip`);
+  $('zipBtn').disabled = false; $('zipBtn').textContent = '⬇️ Download all (ZIP)';
+}
+
+/* ---------- wire up ---------- */
+$('enableBtn').onclick = startCamera;
+$('startBtn').onclick = () => { audio(); runSession(); };
+$('flipBtn').onclick = () => { state.facing = state.facing === 'user' ? 'environment' : 'user'; state.mirror = state.facing === 'user'; startCamera(); };
+$('mirrorBtn').onclick = () => { state.mirror = !state.mirror; applyMirror(); };
+$('soundBtn').onclick = () => { state.sound = !state.sound; $('soundBtn').textContent = `${state.sound ? '🔊' : '🔇'} Sound: ${state.sound ? 'on' : 'off'}`; };
+$('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+$('galleryBtn').onclick = openGallery;
+$('closeGal').onclick = () => $('gallery').classList.remove('show');
+$('zipBtn').onclick = zipAll;
+$('clearBtn').onclick = async () => {
+  if (confirm('Delete ALL strips saved on this device? Download them first if you need them.')){
+    await tx('readwrite', st => st.clear()); openGallery(); refreshCount();
+  }
+};
+$('dlBtn').onclick = () => state.lastBlob && download(state.lastBlob, state.lastName);
+$('shareBtn').onclick = async () => {
+  try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Alpha Foxes Photobooth' }); }catch(e){}
+};
+$('printBtn').onclick = () => window.print();
+$('againBtn').onclick = closeResult;
+$('result').addEventListener('pointerdown', () => startAutoClose());
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'Enter'){
+    if ($('gallery').classList.contains('show')) return;
+    e.preventDefault();
+    if ($('result').classList.contains('show')) closeResult();
+    else if (!state.busy){ audio(); runSession(); }
+  }
+  if (e.code === 'Escape'){ $('gallery').classList.remove('show'); if ($('result').classList.contains('show')) closeResult(); }
+});
+
+refreshCount();
+// try to start straight away if permission was already granted
+navigator.permissions?.query({ name: 'camera' }).then(p => { if (p.state === 'granted') startCamera(); }).catch(() => {});
+
+/* test hook: render a strip from sample images without a camera (?demo) */
+window.__demoStrip = async (imgs) => {
+  const photos = imgs.map(src => {
+    const c = document.createElement('canvas'); c.width = Math.round(394 * S); c.height = Math.round(230 * S);
+    const x = c.getContext('2d'); const w = src.width, h = src.height;
+    let sw = w, sh = w / PHOTO_ASPECT; if (sh > h){ sh = h; sw = h * PHOTO_ASPECT; }
+    x.drawImage(src, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, c.width, c.height); return c;
+  });
+  return (await drawStrip(photos)).toDataURL('image/jpeg', .9);
+};
+</script>
+</body>
+</html>
