@@ -1,7 +1,7 @@
-# 👁️ Bahay ni K · Alpha Foxes Photobooth
+# Bahay ni Kitt · Alpha Foxes Photobooth
 
 Photobooth website for the **CSC-SOC Alpha Foxes year-end party** (Dec 21–22, 2026).
-Takes 4 photos with a countdown and builds a "Bahay ni K" TV-style strip: eye-house logo, 4 CCTV-style shots (REC, CAM no., time), Alpha Foxes lower-third and a LIVE ticker.
+Takes 4 photos with a countdown and builds a "Bahay ni Kitt" TV-style strip: house logo with the eye, 4 CCTV-style shots (REC, CAM no., time), Alpha Foxes lower-third and a LIVE ticker.
 
 ## Using it at the party
 1. Open the site on a laptop with a webcam (or a phone/tablet). It must be **https** (GitHub Pages is fine) or the camera won't turn on.
@@ -15,6 +15,7 @@ Options: 3/5/10 s timer, switch camera (front/back), mirror on/off, sound on/off
 ## Files
 - `index.html` – everything (HTML/CSS/JS)
 - `assets/badge.png` – SoC Student Council logo
+- `assets/logo.png` – Bahay ni Kitt house logo
 - `assets/fonts/` – Anton, VT323, Poppins (bundled so it works on weak Wi-Fi)
 - `assets/js/jszip.min.js` – for the ZIP download
 

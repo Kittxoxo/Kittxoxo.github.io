@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bahay ni K · Alpha Foxes Photobooth</title>
+<title>Bahay ni Kitt · Alpha Foxes Photobooth</title>
 <meta name="theme-color" content="#0b1030">
-<link rel="icon" href="assets/badge.png">
+<link rel="icon" href="assets/logo.png">
 <style>
   @font-face{font-family:'Anton';src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'VT323';src:url(assets/fonts/vt323-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -15,7 +15,8 @@
 
   :root{
     --night:#080c26; --navy:#121a4a; --royal:#1f2f8f; --violet:#4a2a9c;
-    --gold:#ffc83d; --gold2:#ffe08a; --orange:#ff6a13; --red:#ff2d3d; --white:#fff;
+    --gold:#ffc83d; --gold2:#ffe08a; --orange:#ff6a13; --red:#e01b2c; --white:#fff;
+    --panel:#0a0e2a; --line:rgba(255,200,61,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -27,7 +28,6 @@
       radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,106,19,.25), transparent 60%),
       linear-gradient(180deg, var(--navy), var(--night) 70%);
   }
-  /* stage spotlights */
   .beams{position:fixed;inset:0;pointer-events:none;overflow:hidden}
   .beams i{position:absolute;top:-20%;width:26vw;height:140%;background:linear-gradient(180deg,rgba(255,230,160,.16),transparent 70%);
     transform-origin:top center;filter:blur(6px);animation:sweep 9s ease-in-out infinite alternate}
@@ -41,36 +41,35 @@
   .app{position:relative;height:100%;display:grid;grid-template-columns:1fr auto;gap:28px;padding:20px 28px}
 
   /* ---------- header ---------- */
-  header.brand{position:absolute;top:16px;left:28px;display:flex;align-items:center;gap:14px;z-index:5}
-  header.brand svg{width:62px;height:62px;filter:drop-shadow(0 0 14px rgba(255,200,61,.55))}
+  header.brand{position:absolute;top:14px;left:28px;display:flex;align-items:center;gap:14px;z-index:5}
+  header.brand img{width:66px;height:66px;filter:drop-shadow(0 0 14px rgba(255,200,61,.45))}
   header.brand h1{font-family:'Anton',sans-serif;font-weight:400;font-size:40px;line-height:.95;letter-spacing:1px;
     background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#ff9d1f);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
   header.brand small{display:block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-top:4px}
   .live{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;
-    padding:3px 9px;border-radius:4px;margin-left:8px;vertical-align:middle}
+    padding:3px 9px;border-radius:3px;margin-left:8px;vertical-align:middle}
   .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
   /* ---------- camera monitor ---------- */
-  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px;min-width:0}
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:74px;min-width:0}
   .monitor{
-    position:relative;width:100%;max-width:min(1100px,calc((100vh - 280px) * 394 / 222));
-    padding:14px;border-radius:24px;
+    position:relative;width:100%;max-width:min(1100px,calc((100vh - 290px) * 394 / 222));
+    padding:14px;border-radius:20px;
     background:linear-gradient(160deg,#2b347a,#141a44 60%);
-    box-shadow:0 0 0 2px rgba(255,200,61,.6), 0 0 40px rgba(255,200,61,.25), 0 24px 60px rgba(0,0,0,.55);
+    box-shadow:0 0 0 2px rgba(255,200,61,.6), 0 0 40px rgba(255,200,61,.22), 0 24px 60px rgba(0,0,0,.55);
   }
-  .cam{position:relative;width:100%;aspect-ratio:394/222;border-radius:12px;overflow:hidden;background:#05071a}
+  .cam{position:relative;width:100%;aspect-ratio:394/222;border-radius:10px;overflow:hidden;background:#05071a}
   .cam video{width:100%;height:100%;object-fit:cover;display:block}
   .cam video.mirror{transform:scaleX(-1)}
-  /* CCTV HUD */
   .hud{position:absolute;inset:0;pointer-events:none;font-family:'VT323',monospace;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.8)}
   .hud .tl,.hud .tr,.hud .bl,.hud .br{position:absolute;font-size:clamp(18px,2.2vw,30px);line-height:1}
-  .hud .tl{top:16px;left:22px;display:flex;align-items:center;gap:8px}
-  .hud .tl b{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(1) infinite}
-  .hud .tr{top:16px;right:22px}
-  .hud .bl{bottom:16px;left:22px}
-  .hud .br{bottom:16px;right:22px;color:var(--gold)}
+  .hud .tl{top:18px;left:26px;display:flex;align-items:center;gap:8px}
+  .hud .tl b{width:14px;height:14px;border-radius:50%;background:#ff2d3d;box-shadow:0 0 10px #ff2d3d;animation:blink 1s steps(1) infinite}
+  .hud .tr{top:18px;right:26px}
+  .hud .bl{bottom:18px;left:26px}
+  .hud .br{bottom:18px;right:26px;color:var(--gold)}
   .hud .corner{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.85)}
   .hud .c1{top:10px;left:10px;border-right:0;border-bottom:0}
   .hud .c2{top:10px;right:10px;border-left:0;border-bottom:0}
@@ -82,11 +81,11 @@
   .cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;font-weight:700;font-size:20px;
     background:radial-gradient(circle at center,#1b2566,#05071a 75%);z-index:3}
   .cam .msg.hidden{display:none}
-  .cam .msg svg{width:110px;height:110px;filter:drop-shadow(0 0 20px rgba(255,200,61,.5))}
+  .cam .msg img{width:120px;height:120px;filter:drop-shadow(0 0 20px rgba(255,200,61,.45))}
 
   .prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:2;white-space:nowrap;
     font-family:'Anton';font-size:clamp(26px,3.6vw,52px);letter-spacing:1px;color:#fff;
-    background:linear-gradient(90deg,var(--violet),var(--royal));padding:6px 26px;border-radius:8px;border-left:8px solid var(--gold);
+    background:linear-gradient(90deg,var(--violet),var(--royal));padding:6px 26px;border-radius:4px;border-left:8px solid var(--gold);
     box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s, transform .25s}
   .prompt.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
   .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;
@@ -98,34 +97,55 @@
   .flash.go{animation:flash .45s ease-out}
   @keyframes flash{0%{opacity:1}100%{opacity:0}}
 
-  /* ---------- controls ---------- */
-  .controls{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-  .btn{
-    font-family:inherit;font-weight:800;border:none;cursor:pointer;border-radius:10px;
-    padding:10px 16px;font-size:15px;color:#fff;background:rgba(255,255,255,.1);
-    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);transition:transform .08s, background .15s;display:inline-flex;align-items:center;gap:8px
+  /* =========================================================
+     BROADCAST CONSOLE controls (no emoji, no pills)
+     ========================================================= */
+  .console{margin-top:20px;display:flex;align-items:stretch;gap:14px;justify-content:center;flex-wrap:wrap}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  button:disabled{opacity:.4;cursor:not-allowed}
+
+  /* ON-AIR start key */
+  .onair{
+    position:relative;display:flex;align-items:center;gap:14px;padding:0 30px 0 24px;min-height:64px;
+    background:var(--red);border-radius:6px;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,0,.25), 0 0 0 2px #6d0a14, 0 0 28px rgba(224,27,44,.45);
   }
-  .btn:hover{background:rgba(255,255,255,.18)}
-  .btn:active{transform:translateY(2px)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn.big{font-family:'Anton';font-weight:400;letter-spacing:2px;font-size:30px;padding:12px 44px;color:#1a1033;
-    background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,#ff9d1f);box-shadow:0 0 30px rgba(255,200,61,.45),0 6px 0 #a35b00}
-  .btn.big:active{box-shadow:0 0 20px rgba(255,200,61,.4),0 2px 0 #a35b00;transform:translateY(4px)}
-  select.btn{appearance:none}
-  select.btn option{color:#000}
-  .pill{background:var(--orange);color:#fff;border-radius:999px;padding:0 9px;font-size:13px}
-  .hint{margin-top:12px;font-size:13px;opacity:.75;letter-spacing:.3px}
-  kbd{background:rgba(255,255,255,.15);padding:1px 7px;border-radius:5px;font-family:inherit}
+  .onair:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 2px #6d0a14}
+  .onair .dot{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  .onair:not(:disabled) .dot{animation:blink 1.2s steps(1) infinite}
+  .onair .t{font-family:'Anton';font-size:32px;letter-spacing:3px;line-height:1}
+  .onair .s{font-family:'VT323';font-size:16px;letter-spacing:1px;border:1px solid rgba(255,255,255,.55);padding:0 6px;border-radius:3px;opacity:.9}
+
+  /* segmented deck */
+  .deck{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 10px 24px rgba(0,0,0,.35)}
+  .key{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:9px 18px;min-width:104px;text-align:left;
+    border-right:1px solid rgba(255,200,61,.18);transition:background .12s}
+  .key:last-child{border-right:0}
+  .key:not(:disabled):hover{background:rgba(255,200,61,.08)}
+  .key:not(:disabled):active{background:rgba(255,200,61,.16)}
+  .key .k{font-family:'VT323';font-size:15px;letter-spacing:2px;color:var(--gold);line-height:1}
+  .key .v{font-family:'Anton';font-size:19px;letter-spacing:1px;line-height:1.1;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .led{width:8px;height:8px;border-radius:50%;background:#3a3f5c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+  .led.on{background:#3dff7a;box-shadow:0 0 8px #3dff7a}
+  .key .v b{font-weight:400;color:var(--gold)}
+
+  /* flat gold action key */
+  .act{font-family:'Anton';letter-spacing:2px;font-size:26px;padding:12px 34px;border-radius:6px;color:#1a1033;background:var(--gold);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 2px #8a5200}
+  .act:not(:disabled):active{transform:translateY(2px)}
+
+  .hint{margin-top:12px;font-family:'VT323';font-size:18px;letter-spacing:1px;opacity:.7}
 
   /* ---------- side: strip preview ---------- */
   .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-top:50px}
   .side .lbl{font-family:'VT323';font-size:24px;color:var(--gold);letter-spacing:1px}
   .mini{
-    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:20% 6% 6%;position:relative;
+    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:26% 6% 6%;position:relative;
     background:linear-gradient(180deg,var(--royal),var(--violet));box-shadow:0 0 0 2px rgba(255,200,61,.55),0 14px 30px rgba(0,0,0,.45);
     display:flex;flex-direction:column;gap:3.5%;
   }
-  .mini::before{content:"BAHAY NI K";position:absolute;top:5%;left:0;right:0;text-align:center;font-family:'Anton';color:var(--gold);font-size:clamp(12px,2vh,20px);letter-spacing:1px}
+  .mini::before{content:"BAHAY NI KITT";position:absolute;top:5%;left:0;right:0;text-align:center;font-family:'Anton';color:var(--gold);font-size:clamp(11px,1.8vh,18px);letter-spacing:1px}
   .mini .slot{flex:0 0 auto;aspect-ratio:394/222;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;position:relative;
     display:flex;align-items:center;justify-content:center;font-family:'VT323';font-size:20px;color:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(255,200,61,.5)}
   .mini .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -138,12 +158,11 @@
   .overlay.show{display:flex}
   .overlay .strip{height:calc(100vh - 48px);max-width:40vw;border-radius:8px;box-shadow:0 0 0 3px rgba(255,200,61,.6),0 20px 60px rgba(0,0,0,.6);animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes drop{0%{transform:translateY(-60px) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
-  .overlay .panel{display:flex;flex-direction:column;gap:14px;max-width:380px}
+  .overlay .panel{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:420px}
   .overlay .kicker{font-family:'VT323';font-size:26px;color:var(--gold);letter-spacing:2px}
   .overlay h2{font-family:'Anton';font-weight:400;font-size:60px;line-height:.95;
     background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .overlay p{opacity:.85}
-  .overlay .row{display:flex;flex-wrap:wrap;gap:10px}
   .timer{font-family:'VT323';font-size:20px;opacity:.7}
 
   /* ---------- gallery ---------- */
@@ -156,24 +175,27 @@
   .grid figure{position:relative}
   .grid img{width:100%;border-radius:6px;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,200,61,.4),0 6px 16px rgba(0,0,0,.4)}
   .grid figcaption{font-family:'VT323';font-size:18px;opacity:.75;margin-top:4px;text-align:center}
-  .grid .del{position:absolute;top:6px;right:6px;border:none;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-weight:800}
-  .empty{opacity:.8;text-align:center;margin-top:60px}
+  .grid .del{position:absolute;top:6px;right:6px;font-family:'VT323';font-size:16px;letter-spacing:1px;padding:2px 8px;border-radius:3px;background:rgba(5,7,26,.8);border:1px solid var(--line);color:#fff}
+  .empty{font-family:'VT323';font-size:24px;opacity:.8;text-align:center;margin-top:60px}
 
   /* ---------- phones / portrait ---------- */
   @media (max-width:820px), (orientation:portrait){
     body{overflow:auto}
     .app{grid-template-columns:1fr;padding:16px}
     header.brand{position:relative;top:0;left:0;justify-content:center}
-    header.brand h1{font-size:32px}
-    header.brand svg{width:50px;height:50px}
+    header.brand h1{font-size:30px}
+    header.brand img{width:52px;height:52px}
     .stage{padding-top:14px}
-    .monitor{padding:8px;border-radius:16px;max-width:100%}
+    .monitor{padding:8px;border-radius:14px;max-width:100%}
     .hud .corner{width:26px;height:26px}
-    .side,#fsBtn,.hint.desk{display:none}
+    .side,#fsBtn,.hint{display:none}
+    .console{flex-direction:column;width:100%}
+    .onair{justify-content:center}
+    .deck{display:grid;grid-template-columns:repeat(3,1fr)}
+    .key{min-width:0;padding:9px 12px;border-bottom:1px solid rgba(255,200,61,.18)}
     .overlay{flex-direction:column;gap:16px;overflow:auto;justify-content:flex-start}
     .overlay .strip{height:auto;width:min(70vw,320px);max-width:none}
     .overlay .panel{align-items:center;text-align:center}
-    .overlay .row{justify-content:center}
     .overlay h2{font-size:44px}
   }
   #printArea{display:none}
@@ -190,29 +212,11 @@
 <div class="dots"></div>
 <div class="flash" id="flash"></div>
 
-<!-- original "eye in a house" mark, reused in the page and drawn onto the strip -->
-<template id="logoTpl">
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff9d1f"/></linearGradient>
-    <radialGradient id="ir" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ff6a13"/><stop offset="1" stop-color="#b83a00"/></radialGradient>
-  </defs>
-  <path d="M100 14 L186 86 L186 186 L14 186 L14 86 Z" fill="#121a4a" stroke="url(#lg)" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M100 30 L172 90" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linecap="round"/>
-  <text x="100" y="80" text-anchor="middle" font-family="Anton, Impact, Arial Black, sans-serif" font-weight="900" font-size="36" fill="url(#lg)">K</text>
-  <path d="M28 132 Q100 66 172 132 Q100 198 28 132 Z" fill="#fff" stroke="url(#lg)" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="100" cy="132" r="31" fill="url(#ir)"/>
-  <circle cx="100" cy="132" r="13" fill="#1a0a00"/>
-  <circle cx="110" cy="121" r="6.5" fill="#fff"/>
-  <circle cx="90" cy="142" r="2.8" fill="#fff" opacity=".8"/>
-</svg>
-</template>
-
 <div class="app">
   <header class="brand">
-    <span class="logo-slot"></span>
+    <img src="assets/logo.png" alt="Bahay ni Kitt">
     <div>
-      <h1>BAHAY NI K</h1>
+      <h1>BAHAY NI KITT</h1>
       <small>Alpha Foxes Photobooth <span class="live">LIVE</span></small>
     </div>
   </header>
@@ -227,32 +231,30 @@
           <div class="tl"><b></b>REC</div>
           <div class="tr" id="hudCam">CAM 01 · CONFESSION ROOM</div>
           <div class="bl" id="hudClock">--:--:--</div>
-          <div class="br" id="hudDay">BAHAY NI K</div>
+          <div class="br">BAHAY NI KITT</div>
         </div>
         <div class="prompt" id="prompt">Housemates, pose!</div>
         <div class="count" id="count">3</div>
         <div class="msg" id="camMsg">
-          <span class="logo-slot"></span>
-          <div>Kuya K is ready to watch you 👀</div>
-          <button class="btn big" id="enableBtn">TURN ON CAMERA</button>
+          <img src="assets/logo.png" alt="">
+          <div>Kuya Kitt is ready to watch you.</div>
+          <button class="act" id="enableBtn">TURN ON CAMERA</button>
         </div>
       </div>
     </div>
 
-    <div class="controls">
-      <button class="btn big" id="startBtn" disabled>📸 START</button>
-      <select class="btn" id="timerSel" title="Countdown">
-        <option value="3">⏱ 3s</option>
-        <option value="5" selected>⏱ 5s</option>
-        <option value="10">⏱ 10s</option>
-      </select>
-      <button class="btn" id="flipBtn">🔄 Switch camera</button>
-      <button class="btn" id="mirrorBtn">↔️ Mirror: on</button>
-      <button class="btn" id="soundBtn">🔊 Sound: on</button>
-      <button class="btn" id="galleryBtn"><span>🖼️ Gallery</span><span class="pill" id="gCount">0</span></button>
-      <button class="btn" id="fsBtn">⛶ Fullscreen</button>
+    <div class="console">
+      <button class="onair" id="startBtn" disabled><span class="dot"></span><span class="t">START</span><span class="s">SPACE</span></button>
+      <div class="deck">
+        <button class="key" id="timerBtn"><span class="k">TIMER</span><span class="v" id="timerVal">5 SEC</span></button>
+        <button class="key" id="flipBtn"><span class="k">CAMERA</span><span class="v" id="camVal">FRONT</span></button>
+        <button class="key" id="mirrorBtn"><span class="k">MIRROR</span><span class="v"><i class="led on" id="mirrorLed"></i><span id="mirrorVal">ON</span></span></button>
+        <button class="key" id="soundBtn"><span class="k">SOUND</span><span class="v"><i class="led on" id="soundLed"></i><span id="soundVal">ON</span></span></button>
+        <button class="key" id="galleryBtn"><span class="k">GALLERY</span><span class="v"><b id="gCount">0</b> STRIPS</span></button>
+        <button class="key" id="fsBtn"><span class="k">SCREEN</span><span class="v" id="fsVal">FULL</span></button>
+      </div>
     </div>
-    <div class="hint desk">Press <kbd>Space</kbd> to start · 4 shots, 1 strip · all strips stay in the Gallery on this device</div>
+    <div class="hint">&gt; 4 shots, 1 strip. Strips stay in the gallery on this device.</div>
   </section>
 
   <aside class="side">
@@ -268,14 +270,14 @@
 <div class="overlay" id="result">
   <img class="strip" id="stripImg" alt="Your photo strip">
   <div class="panel">
-    <div class="kicker">&gt; KUYA K HAS DECIDED...</div>
+    <div class="kicker">&gt; KUYA KITT HAS DECIDED...</div>
     <h2 id="verdict">SAFE KA, HOUSEMATE!</h2>
-    <p>Your strip is saved in the Gallery. Kunin mo na:</p>
-    <div class="row"><button class="btn big" id="dlBtn">⬇ DOWNLOAD</button></div>
-    <div class="row">
-      <button class="btn" id="shareBtn">📤 Share</button>
-      <button class="btn" id="printBtn">🖨️ Print</button>
-      <button class="btn" id="againBtn">🔁 Next housemates</button>
+    <p>Your strip is saved in the gallery. Kunin mo na:</p>
+    <button class="act" id="dlBtn">DOWNLOAD STRIP</button>
+    <div class="deck">
+      <button class="key" id="shareBtn"><span class="k">SEND</span><span class="v">SHARE</span></button>
+      <button class="key" id="printBtn"><span class="k">PAPER</span><span class="v">PRINT</span></button>
+      <button class="key" id="againBtn"><span class="k">NEXT</span><span class="v">HOUSEMATES</span></button>
     </div>
     <div class="timer" id="autoClose"></div>
   </div>
@@ -285,9 +287,11 @@
 <div class="gallery" id="gallery">
   <div class="top">
     <h2>GALLERY <span>// HOUSEMATE ARCHIVE</span></h2>
-    <button class="btn" id="zipBtn">⬇ Download all (ZIP)</button>
-    <button class="btn" id="clearBtn">🗑️ Clear all</button>
-    <button class="btn" id="closeGal">✕ Close</button>
+    <div class="deck">
+      <button class="key" id="zipBtn"><span class="k">SAVE ALL</span><span class="v" id="zipVal">DOWNLOAD .ZIP</span></button>
+      <button class="key" id="clearBtn"><span class="k">DELETE</span><span class="v">CLEAR ALL</span></button>
+      <button class="key" id="closeGal"><span class="k">ESC</span><span class="v">CLOSE</span></button>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
 </div>
@@ -297,18 +301,13 @@
 <script src="assets/js/jszip.min.js"></script>
 <script>
 /* =========================================================
-   BAHAY NI K — Alpha Foxes Photobooth (CSC-SOC Year-End Party)
+   BAHAY NI KITT — Alpha Foxes Photobooth (CSC-SOC Year-End Party)
    ========================================================= */
 const $ = id => document.getElementById(id);
 const video = $('video');
 
-/* logo: one SVG, used in the page and on the strip */
-const LOGO_SVG = $('logoTpl').innerHTML.trim();
-document.querySelectorAll('.logo-slot').forEach(s => s.innerHTML = LOGO_SVG);
-const logoImg = new Image();
-logoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG);
-const badge = new Image();
-badge.src = 'assets/badge.png';
+const logoImg = new Image(); logoImg.src = 'assets/logo.png';
+const badge = new Image(); badge.src = 'assets/badge.png';
 
 /* ---------- strip geometry (466 x 1398 design grid, exported at 1200 x 3600) ---------- */
 const BASE_W = 466, BASE_H = 1398;
@@ -318,10 +317,11 @@ const SLOT_W = 394, SLOT_H = 222;
 const SLOTS = [176, 414, 652, 890].map(y => ({ x: 36, y, w: SLOT_W, h: SLOT_H }));
 const PHOTO_ASPECT = SLOT_W / SLOT_H;
 const SHOTS = 4;
+const TIMERS = [3, 5, 10];
 const PROMPTS = ['Housemates, pose!', 'Wacky naman!', 'Group hug, dali!', 'Last na! Pa-cute!'];
-const VERDICTS = ['SAFE KA, HOUSEMATE!', 'HINDI KA EVICTED!', 'BIG WINNER VIBES!', 'KUYA K APPROVES!'];
+const VERDICTS = ['SAFE KA, HOUSEMATE!', 'HINDI KA EVICTED!', 'BIG WINNER VIBES!', 'KUYA KITT APPROVES!'];
 
-const state = { stream: null, facing: 'user', mirror: true, sound: true, busy: false, photos: [], times: [], lastBlob: null, lastName: '', autoTimer: null };
+const state = { stream: null, facing: 'user', mirror: true, sound: true, timer: 5, busy: false, photos: [], times: [], lastBlob: null, lastName: '', autoTimer: null };
 
 /* ---------- dates ---------- */
 const p2 = n => String(n).padStart(2, '0');
@@ -333,8 +333,8 @@ function dayLabel(d = new Date()){
   if (d.getMonth() === 11 && d.getDate() === 22) return 'DAY 2';
   return stampDate(d);
 }
-setInterval(() => { $('hudClock').textContent = `${dayLabel()} · ${stampTime()}`; }, 1000);
-$('hudClock').textContent = `${dayLabel()} · ${stampTime()}`;
+const tickClock = () => { $('hudClock').textContent = `${dayLabel()} · ${stampTime()}`; };
+setInterval(tickClock, 1000); tickClock();
 
 /* ---------- camera ---------- */
 async function startCamera(){
@@ -349,19 +349,20 @@ async function startCamera(){
     applyMirror();
   }catch(err){
     console.error(err);
-    showCamMsg('Camera blocked 😿 Allow camera access in the address bar, then retry.', true);
+    showCamMsg('Camera blocked. Allow camera access in the address bar, then retry.', true);
   }
 }
 function showCamMsg(text, retry){
   const m = $('camMsg');
   m.classList.remove('hidden');
-  m.innerHTML = LOGO_SVG.replace('<svg', '<svg style="width:90px;height:90px"') + `<div>${text}</div>` + (retry ? '<button class="btn big" id="retryBtn">RETRY</button>' : '');
+  m.innerHTML = `<img src="assets/logo.png" alt=""><div>${text}</div>` + (retry ? '<button class="act" id="retryBtn">RETRY</button>' : '');
   if (retry) $('retryBtn').onclick = startCamera;
   $('startBtn').disabled = true;
 }
 function applyMirror(){
   video.classList.toggle('mirror', state.mirror);
-  $('mirrorBtn').textContent = `↔️ Mirror: ${state.mirror ? 'on' : 'off'}`;
+  $('mirrorVal').textContent = state.mirror ? 'ON' : 'OFF';
+  $('mirrorLed').classList.toggle('on', state.mirror);
 }
 function grabFrame(){
   const vw = video.videoWidth, vh = video.videoHeight;
@@ -402,7 +403,7 @@ async function runSession(){
   if (state.busy || !state.stream) return;
   state.busy = true; state.photos = []; state.times = [];
   resetMini(); toggleControls(true);
-  const secs = +$('timerSel').value, prompt = $('prompt'), count = $('count');
+  const secs = state.timer, prompt = $('prompt'), count = $('count');
 
   for (let i = 0; i < SHOTS; i++){
     $('hudCam').textContent = `CAM 0${i + 1} · SHOT ${i + 1}/${SHOTS}`;
@@ -429,7 +430,7 @@ async function runSession(){
   toggleControls(false);
   state.busy = false;
 }
-function toggleControls(dis){ ['startBtn','timerSel','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = dis); }
+function toggleControls(dis){ ['startBtn','timerBtn','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = dis); }
 function resetMini(){ document.querySelectorAll('#mini .slot').forEach((s, i) => s.innerHTML = `CAM ${i + 1}`); }
 function fillMini(i, canvas){
   const slot = document.querySelectorAll('#mini .slot')[i];
@@ -438,10 +439,7 @@ function fillMini(i, canvas){
 }
 
 /* =========================================================
-   STRIP RENDERER — "Bahay ni K" TV look
-   header: eye-house mark + BAHAY NI K
-   4 CCTV-style shots (REC, CAM no., time)
-   footer: Alpha Foxes lower-third + LIVE ticker
+   STRIP RENDERER — "Bahay ni Kitt" TV look
    ========================================================= */
 function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 function roundRect(ctx, x, y, w, h, r){
@@ -453,6 +451,14 @@ function goldGrad(ctx, y0, y1){
   const g = ctx.createLinearGradient(0, y0, 0, y1);
   g.addColorStop(0, '#ffe08a'); g.addColorStop(.55, '#ffc83d'); g.addColorStop(1, '#ff9d1f');
   return g;
+}
+/* largest font size (up to max) at which text fits in width */
+function fitFont(ctx, text, weight, family, max, width){
+  ctx.font = `${weight} ${max}px ${family}`;
+  const w = ctx.measureText(text).width;
+  const size = w > width ? max * width / w : max;
+  ctx.font = `${weight} ${size}px ${family}`;
+  return size;
 }
 
 async function drawStrip(photos, times = []){
@@ -466,19 +472,15 @@ async function drawStrip(photos, times = []){
   const R = rng(2026122122);
   const now = times[0] || new Date();
 
-  /* background: studio night gradient */
+  /* background */
   let g = ctx.createLinearGradient(0, 0, 0, BASE_H);
   g.addColorStop(0, '#1f2f8f'); g.addColorStop(.45, '#1a1f5e'); g.addColorStop(1, '#3a2088');
   ctx.fillStyle = g; ctx.fillRect(0, 0, BASE_W, BASE_H);
-
-  /* spotlight glows */
   [[60, -20, 260, 'rgba(255,200,61,.30)'], [420, -20, 260, 'rgba(150,120,255,.35)'], [233, 1400, 380, 'rgba(255,106,19,.35)']].forEach(([x, y, r, col]) => {
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
     rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = rg; ctx.fillRect(0, 0, BASE_W, BASE_H);
   });
-
-  /* light beams */
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   [[40, .35], [426, -.35]].forEach(([x, ang]) => {
     ctx.save(); ctx.translate(x, -10); ctx.rotate(ang);
@@ -488,8 +490,6 @@ async function drawStrip(photos, times = []){
     ctx.restore();
   });
   ctx.restore();
-
-  /* dot grid + sparkles */
   ctx.fillStyle = 'rgba(255,255,255,.10)';
   for (let y = 8; y < BASE_H; y += 14) for (let x = 8; x < BASE_W; x += 14) ctx.fillRect(x, y, 1, 1);
   for (let i = 0; i < 40; i++){
@@ -501,26 +501,23 @@ async function drawStrip(photos, times = []){
   ctx.globalAlpha = 1;
 
   /* ---- header ---- */
-  ctx.save(); ctx.shadowColor = 'rgba(255,200,61,.6)'; ctx.shadowBlur = 18;
-  if (logoImg.naturalWidth || logoImg.width) ctx.drawImage(logoImg, 30, 22, 118, 118);
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,61,.5)'; ctx.shadowBlur = 16;
+  if (logoImg.naturalWidth) ctx.drawImage(logoImg, 26, 20, 122, 122);
   ctx.restore();
 
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  ctx.font = '400 76px Anton, Impact, sans-serif';
-  const tw = ctx.measureText('BAHAY NI K').width, fit = Math.min(1, 284 / tw);
-  ctx.save(); ctx.translate(160, 102); ctx.scale(fit, 1);
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText('BAHAY NI K', 2, 4);
-  ctx.fillStyle = goldGrad(ctx, -62, 2); ctx.fillText('BAHAY NI K', 0, 0);
-  ctx.restore();
-  ctx.font = '800 13.5px Poppins, sans-serif'; ctx.fillStyle = '#fff';
-  ctx.fillText('A L P H A   F O X E S   P H O T O B O O T H', 162, 128);
+  fitFont(ctx, 'BAHAY NI KITT', 400, 'Anton, Impact, sans-serif', 76, 282);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText('BAHAY NI KITT', 162, 104);
+  ctx.fillStyle = goldGrad(ctx, 50, 102); ctx.fillText('BAHAY NI KITT', 160, 101);
+  fitFont(ctx, 'A L P H A   F O X E S   P H O T O B O O T H', 800, 'Poppins, sans-serif', 13.5, 282);
+  ctx.fillStyle = '#fff'; ctx.fillText('A L P H A   F O X E S   P H O T O B O O T H', 162, 126);
 
-  // LIVE chip + date
-  roundRect(ctx, 162, 138, 46, 18, 3); ctx.fillStyle = '#ff2d3d'; ctx.fill();
+  roundRect(ctx, 162, 138, 46, 18, 3); ctx.fillStyle = '#e01b2c'; ctx.fill();
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(171, 147, 3, 0, Math.PI * 2); ctx.fill();
   ctx.font = '800 11px Poppins, sans-serif'; ctx.fillText('LIVE', 178, 151.5);
   ctx.font = '400 20px VT323, monospace'; ctx.fillStyle = '#ffe08a';
-  const dl = dayLabel(now); ctx.fillText(dl.startsWith('DAY') ? `${dl} · ${stampDate(now)}` : stampDate(now), 216, 153);
+  const dl = dayLabel(now);
+  ctx.fillText(dl.startsWith('DAY') ? `${dl} · ${stampDate(now)}` : stampDate(now), 216, 153);
 
   /* ---- photos as CCTV feeds ---- */
   SLOTS.forEach((s, i) => {
@@ -553,7 +550,7 @@ async function drawStrip(photos, times = []){
     ctx.textAlign = 'right'; ctx.fillText(`CAM 0${i + 1}`, s.x + s.w - 24, s.y + 14);
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left'; ctx.fillText(stampTime(times[i] || now), s.x + 24, s.y + s.h - 14);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#ffe08a'; ctx.fillText('BAHAY NI K', s.x + s.w - 24, s.y + s.h - 14);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffe08a'; ctx.fillText('BAHAY NI KITT', s.x + s.w - 24, s.y + s.h - 14);
     ctx.restore();
   });
 
@@ -564,24 +561,32 @@ async function drawStrip(photos, times = []){
   g.addColorStop(0, '#ff6a13'); g.addColorStop(1, '#ff9d1f');
   ctx.save(); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw - 16, by + bh); ctx.lineTo(bx, by + bh); ctx.closePath();
   ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.fill(); ctx.restore();
-  ctx.fillStyle = '#fff'; ctx.font = '400 50px Anton, Impact, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText('ALPHA FOXES', bx + 22, by + 52);
-  ctx.beginPath(); ctx.moveTo(bx, by + bh); ctx.lineTo(bx + 250, by + bh); ctx.lineTo(bx + 240, by + bh + 26); ctx.lineTo(bx, by + bh + 26); ctx.closePath();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+  fitFont(ctx, 'ALPHA FOXES', 400, 'Anton, Impact, sans-serif', 50, bw - 50);
+  ctx.fillText('ALPHA FOXES', bx + 26, by + 52);
+
+  // sub bar sized to its text so it always fits
+  const sub = 'OFFICIAL HOUSEMATES · YEAR-END 2026';
+  ctx.font = '800 12px Poppins, sans-serif';
+  const subW = Math.min(bw - 20, ctx.measureText(sub).width + 44);
+  ctx.beginPath(); ctx.moveTo(bx, by + bh); ctx.lineTo(bx + subW, by + bh); ctx.lineTo(bx + subW - 10, by + bh + 26); ctx.lineTo(bx, by + bh + 26); ctx.closePath();
   ctx.fillStyle = '#0d1236'; ctx.fill();
-  ctx.fillStyle = '#ffe08a'; ctx.font = '800 12px Poppins, sans-serif';
-  ctx.fillText('OFFICIAL HOUSEMATES · YEAR-END 2026', bx + 22, by + bh + 17.5);
+  ctx.fillStyle = '#ffe08a';
+  ctx.fillText(sub, bx + 26, by + bh + 17.5, subW - 40);
+
   // badge on top of the bar
   ctx.save(); ctx.shadowColor = 'rgba(255,106,19,.7)'; ctx.shadowBlur = 22;
   ctx.beginPath(); ctx.arc(96, fy + 74, 70, 0, Math.PI * 2); ctx.fillStyle = '#ff7a1a'; ctx.fill(); ctx.restore();
   if (badge.naturalWidth) ctx.drawImage(badge, 26, fy + 4, 140, 140);
 
+  // ticker
   const ty = 1336;
   ctx.fillStyle = 'rgba(5,7,26,.85)'; ctx.fillRect(0, ty, BASE_W, 34);
-  ctx.fillStyle = '#ff2d3d'; ctx.fillRect(0, ty, 70, 34);
+  ctx.fillStyle = '#e01b2c'; ctx.fillRect(0, ty, 70, 34);
   ctx.fillStyle = '#fff'; ctx.font = '800 14px Poppins, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('● LIVE', 35, ty + 22);
   ctx.textAlign = 'left'; ctx.font = '400 19px VT323, monospace'; ctx.fillStyle = '#fff';
-  ctx.fillText('CSC-SOC · KUYA K IS WATCHING · DEC 21–22', 82, ty + 23, BASE_W - 96);
+  ctx.fillText('CSC-SOC · KUYA KITT IS WATCHING · DEC 21–22', 82, ty + 23, BASE_W - 96);
   ctx.fillStyle = goldGrad(ctx, ty - 2, ty); ctx.fillRect(0, ty - 2, BASE_W, 2);
 
   ctx.strokeStyle = 'rgba(255,200,61,.55)'; ctx.lineWidth = 2;
@@ -595,7 +600,7 @@ const canvasToBlob = c => new Promise(r => c.toBlob(r, 'image/jpeg', .93));
 async function showResult(canvas){
   const blob = await canvasToBlob(canvas), url = URL.createObjectURL(blob), now = new Date();
   state.lastBlob = blob;
-  state.lastName = `BahayNiK_AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${stampTime(now).replace(/:/g, '')}.jpg`;
+  state.lastName = `BahayNiKitt_AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${stampTime(now).replace(/:/g, '')}.jpg`;
   $('stripImg').src = url; $('printImg').src = url;
   $('verdict').textContent = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
   $('result').classList.add('show');
@@ -635,12 +640,12 @@ async function allStrips(){ try{ return await tx('readonly', st => st.getAll());
 async function refreshCount(){ $('gCount').textContent = (await allStrips()).length; }
 async function openGallery(){
   const items = (await allStrips()).reverse(), grid = $('grid'); grid.innerHTML = '';
-  if (!items.length) grid.innerHTML = '<div class="empty">Wala pang housemates dito. Go take some! 🦊</div>';
+  if (!items.length) grid.innerHTML = '<div class="empty">&gt; wala pang housemates dito. go take some!</div>';
   items.forEach(it => {
     const fig = document.createElement('figure');
     const img = new Image(); img.src = URL.createObjectURL(it.blob); img.title = 'Download'; img.onclick = () => download(it.blob, it.name);
     const cap = document.createElement('figcaption'); cap.textContent = `${dayLabel(new Date(it.at))} · ${stampTime(new Date(it.at)).slice(0, 5)}`;
-    const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.title = 'Delete';
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = 'DEL'; del.title = 'Delete';
     del.onclick = async () => { if (confirm('Delete this strip?')){ await tx('readwrite', st => st.delete(it.id)); openGallery(); refreshCount(); } };
     fig.append(img, cap, del); grid.appendChild(fig);
   });
@@ -650,25 +655,39 @@ async function zipAll(){
   const items = await allStrips();
   if (!items.length) return alert('No strips yet.');
   if (!window.JSZip) return alert('ZIP tool didn\'t load. Tap each strip to download instead.');
-  $('zipBtn').disabled = true; $('zipBtn').textContent = 'Zipping…';
+  $('zipBtn').disabled = true; $('zipVal').textContent = 'ZIPPING...';
   const zip = new JSZip(); items.forEach(it => zip.file(it.name, it.blob));
-  download(await zip.generateAsync({ type: 'blob' }), `BahayNiK_AlphaFoxes_${stampDate().replace(/\./g, '-')}.zip`);
-  $('zipBtn').disabled = false; $('zipBtn').textContent = '⬇ Download all (ZIP)';
+  download(await zip.generateAsync({ type: 'blob' }), `BahayNiKitt_AlphaFoxes_${stampDate().replace(/\./g, '-')}.zip`);
+  $('zipBtn').disabled = false; $('zipVal').textContent = 'DOWNLOAD .ZIP';
 }
 
 /* ---------- wire up ---------- */
 $('enableBtn').onclick = startCamera;
 $('startBtn').onclick = () => { audio(); runSession(); };
-$('flipBtn').onclick = () => { state.facing = state.facing === 'user' ? 'environment' : 'user'; state.mirror = state.facing === 'user'; startCamera(); };
+$('timerBtn').onclick = () => {
+  state.timer = TIMERS[(TIMERS.indexOf(state.timer) + 1) % TIMERS.length];
+  $('timerVal').textContent = `${state.timer} SEC`;
+};
+$('flipBtn').onclick = () => {
+  state.facing = state.facing === 'user' ? 'environment' : 'user';
+  state.mirror = state.facing === 'user';
+  $('camVal').textContent = state.facing === 'user' ? 'FRONT' : 'BACK';
+  startCamera();
+};
 $('mirrorBtn').onclick = () => { state.mirror = !state.mirror; applyMirror(); };
-$('soundBtn').onclick = () => { state.sound = !state.sound; $('soundBtn').textContent = `${state.sound ? '🔊' : '🔇'} Sound: ${state.sound ? 'on' : 'off'}`; };
+$('soundBtn').onclick = () => {
+  state.sound = !state.sound;
+  $('soundVal').textContent = state.sound ? 'ON' : 'OFF';
+  $('soundLed').classList.toggle('on', state.sound);
+};
 $('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+document.addEventListener('fullscreenchange', () => { $('fsVal').textContent = document.fullscreenElement ? 'EXIT' : 'FULL'; });
 $('galleryBtn').onclick = openGallery;
 $('closeGal').onclick = () => $('gallery').classList.remove('show');
 $('zipBtn').onclick = zipAll;
 $('clearBtn').onclick = async () => { if (confirm('Delete ALL strips on this device? Download them first if you need them.')){ await tx('readwrite', st => st.clear()); openGallery(); refreshCount(); } };
 $('dlBtn').onclick = () => state.lastBlob && download(state.lastBlob, state.lastName);
-$('shareBtn').onclick = async () => { try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Bahay ni K Photobooth' }); }catch(e){} };
+$('shareBtn').onclick = async () => { try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Bahay ni Kitt Photobooth' }); }catch(e){} };
 $('printBtn').onclick = () => window.print();
 $('againBtn').onclick = closeResult;
 $('result').addEventListener('pointerdown', () => startAutoClose());
