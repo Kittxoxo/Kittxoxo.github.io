@@ -3,110 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alpha Foxes Photobooth</title>
-<meta name="theme-color" content="#ff6a13">
+<title>Bahay ni K · Alpha Foxes Photobooth</title>
+<meta name="theme-color" content="#0b1030">
 <link rel="icon" href="assets/badge.png">
 <style>
   @font-face{font-family:'Anton';src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-  @font-face{font-family:'Caveat';src:url(assets/fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'VT323';src:url(assets/fonts/vt323-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
   @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
   @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+
   :root{
-    --o1:#ff6a13; --o2:#ff8c42; --o3:#ffb066; --cream:#fff4e6; --ink:#3a1600;
+    --night:#080c26; --navy:#121a4a; --royal:#1f2f8f; --violet:#4a2a9c;
+    --gold:#ffc83d; --gold2:#ffe08a; --orange:#ff6a13; --red:#ff2d3d; --white:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    font-family:'Poppins',system-ui,sans-serif;color:#fff;overflow:hidden;
-    background-color:var(--o1);
-    background-image:
-      linear-gradient(45deg,var(--o2) 25%,transparent 25%,transparent 75%,var(--o2) 75%),
-      linear-gradient(45deg,var(--o2) 25%,transparent 25%,transparent 75%,var(--o2) 75%);
-    background-size:120px 120px;background-position:0 0,60px 60px;
+    font-family:'Poppins',system-ui,sans-serif;color:var(--white);overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% -10%, rgba(255,200,61,.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% -10%, rgba(120,90,255,.35), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,106,19,.25), transparent 60%),
+      linear-gradient(180deg, var(--navy), var(--night) 70%);
   }
-  body::before{ /* soft grain + vignette */
-    content:"";position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse at center,transparent 50%,rgba(120,30,0,.35));
-  }
-  .app{position:relative;height:100%;display:grid;grid-template-columns:1fr auto;gap:28px;padding:24px 28px}
-  header.brand{position:absolute;top:18px;left:28px;display:flex;align-items:center;gap:12px;z-index:5}
-  header.brand img{width:54px;height:54px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-  header.brand h1{font-family:'Anton',sans-serif;font-weight:400;font-size:34px;letter-spacing:1px;line-height:1;
-    -webkit-text-stroke:2px var(--o1);paint-order:stroke fill;text-shadow:0 3px 0 rgba(120,30,0,.35)}
-  header.brand small{display:block;font-family:'Caveat',cursive;font-size:22px;line-height:1;margin-top:2px;opacity:.95}
+  /* stage spotlights */
+  .beams{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .beams i{position:absolute;top:-20%;width:26vw;height:140%;background:linear-gradient(180deg,rgba(255,230,160,.16),transparent 70%);
+    transform-origin:top center;filter:blur(6px);animation:sweep 9s ease-in-out infinite alternate}
+  .beams i:nth-child(1){left:6%;--a:-18deg;--b:8deg}
+  .beams i:nth-child(2){right:6%;--a:18deg;--b:-8deg;animation-delay:-4s;background:linear-gradient(180deg,rgba(150,120,255,.2),transparent 70%)}
+  @keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+  .dots{position:fixed;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:28px 28px;
+    mask-image:linear-gradient(180deg,#000,transparent 60%)}
 
-  /* ---------- camera stage ---------- */
-  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px;min-width:0}
-  .cam{
-    position:relative;width:100%;max-width:min(1100px,calc((100vh - 270px) * 395 / 230));aspect-ratio:395/230;border-radius:22px;overflow:hidden;
-    background:#2a1000;border:10px solid var(--cream);box-shadow:0 18px 40px rgba(90,20,0,.45);
+  .app{position:relative;height:100%;display:grid;grid-template-columns:1fr auto;gap:28px;padding:20px 28px}
+
+  /* ---------- header ---------- */
+  header.brand{position:absolute;top:16px;left:28px;display:flex;align-items:center;gap:14px;z-index:5}
+  header.brand svg{width:62px;height:62px;filter:drop-shadow(0 0 14px rgba(255,200,61,.55))}
+  header.brand h1{font-family:'Anton',sans-serif;font-weight:400;font-size:40px;line-height:.95;letter-spacing:1px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#ff9d1f);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+  header.brand small{display:block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-top:4px}
+  .live{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;
+    padding:3px 9px;border-radius:4px;margin-left:8px;vertical-align:middle}
+  .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- camera monitor ---------- */
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px;min-width:0}
+  .monitor{
+    position:relative;width:100%;max-width:min(1100px,calc((100vh - 280px) * 394 / 222));
+    padding:14px;border-radius:24px;
+    background:linear-gradient(160deg,#2b347a,#141a44 60%);
+    box-shadow:0 0 0 2px rgba(255,200,61,.6), 0 0 40px rgba(255,200,61,.25), 0 24px 60px rgba(0,0,0,.55);
   }
+  .cam{position:relative;width:100%;aspect-ratio:394/222;border-radius:12px;overflow:hidden;background:#05071a}
   .cam video{width:100%;height:100%;object-fit:cover;display:block}
   .cam video.mirror{transform:scaleX(-1)}
-  .cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;font-weight:700;font-size:20px;background:#2a1000}
+  /* CCTV HUD */
+  .hud{position:absolute;inset:0;pointer-events:none;font-family:'VT323',monospace;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.8)}
+  .hud .tl,.hud .tr,.hud .bl,.hud .br{position:absolute;font-size:clamp(18px,2.2vw,30px);line-height:1}
+  .hud .tl{top:16px;left:22px;display:flex;align-items:center;gap:8px}
+  .hud .tl b{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(1) infinite}
+  .hud .tr{top:16px;right:22px}
+  .hud .bl{bottom:16px;left:22px}
+  .hud .br{bottom:16px;right:22px;color:var(--gold)}
+  .hud .corner{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.85)}
+  .hud .c1{top:10px;left:10px;border-right:0;border-bottom:0}
+  .hud .c2{top:10px;right:10px;border-left:0;border-bottom:0}
+  .hud .c3{bottom:10px;left:10px;border-right:0;border-top:0}
+  .hud .c4{bottom:10px;right:10px;border-left:0;border-top:0}
+  .scan{position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+
+  .cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;font-weight:700;font-size:20px;
+    background:radial-gradient(circle at center,#1b2566,#05071a 75%);z-index:3}
   .cam .msg.hidden{display:none}
-  .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
-    font-family:'Anton',sans-serif;font-size:min(34vh,260px);color:#fff;-webkit-text-stroke:8px var(--o1);paint-order:stroke fill;
-    text-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0}
+  .cam .msg svg{width:110px;height:110px;filter:drop-shadow(0 0 20px rgba(255,200,61,.5))}
+
+  .prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:2;white-space:nowrap;
+    font-family:'Anton';font-size:clamp(26px,3.6vw,52px);letter-spacing:1px;color:#fff;
+    background:linear-gradient(90deg,var(--violet),var(--royal));padding:6px 26px;border-radius:8px;border-left:8px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s, transform .25s}
+  .prompt.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;
+    font-family:'Anton',sans-serif;font-size:min(30vh,240px);color:var(--gold);
+    text-shadow:0 0 30px rgba(255,200,61,.8),0 8px 0 rgba(0,0,0,.4);opacity:0}
   .count.pop{animation:pop 1s ease-out}
-  @keyframes pop{0%{opacity:0;transform:scale(1.6)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
-  .shotlabel{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--o1);padding:6px 18px;border-radius:999px;font-weight:800;font-size:18px;opacity:0;transition:opacity .2s}
-  .shotlabel.show{opacity:1}
+  @keyframes pop{0%{opacity:0;transform:scale(1.7)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
   .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
   .flash.go{animation:flash .45s ease-out}
   @keyframes flash{0%{opacity:1}100%{opacity:0}}
 
-  .controls{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+  /* ---------- controls ---------- */
+  .controls{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
   .btn{
-    font-family:inherit;font-weight:800;border:none;cursor:pointer;border-radius:999px;
-    padding:12px 22px;font-size:16px;color:var(--ink);background:var(--cream);
-    box-shadow:0 5px 0 rgba(120,30,0,.35);transition:transform .08s, box-shadow .08s;display:inline-flex;align-items:center;gap:8px
+    font-family:inherit;font-weight:800;border:none;cursor:pointer;border-radius:10px;
+    padding:10px 16px;font-size:15px;color:#fff;background:rgba(255,255,255,.1);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);transition:transform .08s, background .15s;display:inline-flex;align-items:center;gap:8px
   }
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(120,30,0,.35)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.big{font-size:26px;padding:18px 46px;background:#fff;color:var(--o1);letter-spacing:.5px}
-  .btn.ghost{padding:10px 16px;font-size:15px;background:rgba(255,255,255,.18);color:#fff;box-shadow:0 5px 0 rgba(120,30,0,.25)}
-  select.btn{appearance:none;padding-right:22px}
-  .pill{background:var(--o1);color:#fff;border-radius:999px;padding:0 9px;font-size:14px}
-  .hint{margin-top:12px;font-size:14px;opacity:.9}
-  kbd{background:rgba(0,0,0,.2);padding:1px 7px;border-radius:5px;font-family:inherit}
+  .btn:hover{background:rgba(255,255,255,.18)}
+  .btn:active{transform:translateY(2px)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.big{font-family:'Anton';font-weight:400;letter-spacing:2px;font-size:30px;padding:12px 44px;color:#1a1033;
+    background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,#ff9d1f);box-shadow:0 0 30px rgba(255,200,61,.45),0 6px 0 #a35b00}
+  .btn.big:active{box-shadow:0 0 20px rgba(255,200,61,.4),0 2px 0 #a35b00;transform:translateY(4px)}
+  select.btn{appearance:none}
+  select.btn option{color:#000}
+  .pill{background:var(--orange);color:#fff;border-radius:999px;padding:0 9px;font-size:13px}
+  .hint{margin-top:12px;font-size:13px;opacity:.75;letter-spacing:.3px}
+  kbd{background:rgba(255,255,255,.15);padding:1px 7px;border-radius:5px;font-family:inherit}
 
-  /* ---------- side strip preview ---------- */
-  .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-top:40px}
+  /* ---------- side: strip preview ---------- */
+  .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-top:50px}
+  .side .lbl{font-family:'VT323';font-size:24px;color:var(--gold);letter-spacing:1px}
   .mini{
-    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:5% 5%;
-    background:rgba(255,190,120,.55);box-shadow:0 10px 26px rgba(90,20,0,.35);display:flex;flex-direction:column;gap:4%;
+    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:20% 6% 6%;position:relative;
+    background:linear-gradient(180deg,var(--royal),var(--violet));box-shadow:0 0 0 2px rgba(255,200,61,.55),0 14px 30px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;gap:3.5%;
   }
-  .mini .slot{flex:0 0 auto;aspect-ratio:395/230;border-radius:5px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;
-    display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:26px;color:rgba(255,255,255,.85)}
+  .mini::before{content:"BAHAY NI K";position:absolute;top:5%;left:0;right:0;text-align:center;font-family:'Anton';color:var(--gold);font-size:clamp(12px,2vh,20px);letter-spacing:1px}
+  .mini .slot{flex:0 0 auto;aspect-ratio:394/222;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center;font-family:'VT323';font-size:20px;color:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(255,200,61,.5)}
   .mini .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .mini .foot{flex:1;display:flex;align-items:center;justify-content:center}
-  .mini .foot img{height:80%;max-height:70px}
-  .side .lbl{font-family:'Caveat',cursive;font-size:26px}
+  .mini .foot img{height:70%;max-height:60px}
 
-  /* ---------- result overlay ---------- */
-  .overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;gap:40px;padding:24px;
-    background:rgba(60,15,0,.72);backdrop-filter:blur(6px)}
+  /* ---------- result ---------- */
+  .overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;gap:44px;padding:24px;
+    background:radial-gradient(circle at 30% 50%,rgba(74,42,156,.85),rgba(5,7,26,.94) 70%);backdrop-filter:blur(6px)}
   .overlay.show{display:flex}
-  .overlay .strip{height:calc(100vh - 48px);max-width:40vw;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
+  .overlay .strip{height:calc(100vh - 48px);max-width:40vw;border-radius:8px;box-shadow:0 0 0 3px rgba(255,200,61,.6),0 20px 60px rgba(0,0,0,.6);animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes drop{0%{transform:translateY(-60px) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
-  .overlay .panel{display:flex;flex-direction:column;gap:14px;max-width:360px}
-  .overlay h2{font-family:'Anton';font-weight:400;font-size:56px;line-height:1;-webkit-text-stroke:3px var(--o1);paint-order:stroke fill}
-  .overlay p{opacity:.9}
+  .overlay .panel{display:flex;flex-direction:column;gap:14px;max-width:380px}
+  .overlay .kicker{font-family:'VT323';font-size:26px;color:var(--gold);letter-spacing:2px}
+  .overlay h2{font-family:'Anton';font-weight:400;font-size:60px;line-height:.95;
+    background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .overlay p{opacity:.85}
   .overlay .row{display:flex;flex-wrap:wrap;gap:10px}
-  .timer{font-size:13px;opacity:.75}
+  .timer{font-family:'VT323';font-size:20px;opacity:.7}
 
   /* ---------- gallery ---------- */
-  .gallery{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:rgba(60,15,0,.9);backdrop-filter:blur(6px);padding:24px 28px}
+  .gallery{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:rgba(5,7,26,.95);backdrop-filter:blur(6px);padding:24px 28px}
   .gallery.show{display:flex}
   .gallery .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-  .gallery .top h2{font-family:'Anton';font-weight:400;font-size:38px;margin-right:auto}
+  .gallery .top h2{font-family:'Anton';font-weight:400;font-size:38px;margin-right:auto;color:var(--gold)}
+  .gallery .top h2 span{font-family:'VT323';font-size:22px;color:#fff;opacity:.7;margin-left:10px;letter-spacing:1px}
   .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px;align-content:start}
   .grid figure{position:relative}
-  .grid img{width:100%;border-radius:6px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-  .grid figcaption{font-size:12px;opacity:.75;margin-top:4px;text-align:center}
-  .grid .del{position:absolute;top:6px;right:6px;border:none;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-weight:800}
+  .grid img{width:100%;border-radius:6px;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,200,61,.4),0 6px 16px rgba(0,0,0,.4)}
+  .grid figcaption{font-family:'VT323';font-size:18px;opacity:.75;margin-top:4px;text-align:center}
+  .grid .del{position:absolute;top:6px;right:6px;border:none;border-radius:50%;width:28px;height:28px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-weight:800}
   .empty{opacity:.8;text-align:center;margin-top:60px}
 
   /* ---------- phones / portrait ---------- */
@@ -114,70 +164,103 @@
     body{overflow:auto}
     .app{grid-template-columns:1fr;padding:16px}
     header.brand{position:relative;top:0;left:0;justify-content:center}
-    header.brand h1{font-size:28px}
+    header.brand h1{font-size:32px}
+    header.brand svg{width:50px;height:50px}
     .stage{padding-top:14px}
-    .cam{border-width:6px;border-radius:16px}
-    .side{display:none}
-    #fsBtn{display:none}
+    .monitor{padding:8px;border-radius:16px;max-width:100%}
+    .hud .corner{width:26px;height:26px}
+    .side,#fsBtn,.hint.desk{display:none}
     .overlay{flex-direction:column;gap:16px;overflow:auto;justify-content:flex-start}
     .overlay .strip{height:auto;width:min(70vw,320px);max-width:none}
     .overlay .panel{align-items:center;text-align:center}
     .overlay .row{justify-content:center}
-    .overlay h2{font-size:42px}
-    .hint.desk{display:none}
+    .overlay h2{font-size:44px}
   }
+  #printArea{display:none}
   @media print{
     body *{visibility:hidden}
     #printArea,#printArea *{visibility:visible}
-    #printArea{position:fixed;inset:0;display:flex;justify-content:center}
+    #printArea{display:flex;position:fixed;inset:0;justify-content:center}
     #printArea img{height:100vh}
   }
-  #printArea{display:none}
-  @media print{#printArea{display:flex}}
 </style>
 </head>
 <body>
+<div class="beams"><i></i><i></i></div>
+<div class="dots"></div>
 <div class="flash" id="flash"></div>
+
+<!-- original "eye in a house" mark, reused in the page and drawn onto the strip -->
+<template id="logoTpl">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff9d1f"/></linearGradient>
+    <radialGradient id="ir" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ff6a13"/><stop offset="1" stop-color="#b83a00"/></radialGradient>
+  </defs>
+  <path d="M100 14 L186 86 L186 186 L14 186 L14 86 Z" fill="#121a4a" stroke="url(#lg)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M100 30 L172 90" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linecap="round"/>
+  <text x="100" y="80" text-anchor="middle" font-family="Anton, Impact, Arial Black, sans-serif" font-weight="900" font-size="36" fill="url(#lg)">K</text>
+  <path d="M28 132 Q100 66 172 132 Q100 198 28 132 Z" fill="#fff" stroke="url(#lg)" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="100" cy="132" r="31" fill="url(#ir)"/>
+  <circle cx="100" cy="132" r="13" fill="#1a0a00"/>
+  <circle cx="110" cy="121" r="6.5" fill="#fff"/>
+  <circle cx="90" cy="142" r="2.8" fill="#fff" opacity=".8"/>
+</svg>
+</template>
 
 <div class="app">
   <header class="brand">
-    <img src="assets/badge.png" alt="School of Computing Student Council">
-    <div><h1>ALPHA FOXES PHOTOBOOTH</h1><small id="dateLabel">year-end party</small></div>
+    <span class="logo-slot"></span>
+    <div>
+      <h1>BAHAY NI K</h1>
+      <small>Alpha Foxes Photobooth <span class="live">LIVE</span></small>
+    </div>
   </header>
 
   <section class="stage">
-    <div class="cam" id="cam">
-      <video id="video" class="mirror" playsinline autoplay muted></video>
-      <div class="msg" id="camMsg">
-        <div>📷 Tap below to turn on the camera</div>
-        <button class="btn big" id="enableBtn">Turn on camera</button>
+    <div class="monitor">
+      <div class="cam" id="cam">
+        <video id="video" class="mirror" playsinline autoplay muted></video>
+        <div class="scan"></div>
+        <div class="hud">
+          <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+          <div class="tl"><b></b>REC</div>
+          <div class="tr" id="hudCam">CAM 01 · CONFESSION ROOM</div>
+          <div class="bl" id="hudClock">--:--:--</div>
+          <div class="br" id="hudDay">BAHAY NI K</div>
+        </div>
+        <div class="prompt" id="prompt">Housemates, pose!</div>
+        <div class="count" id="count">3</div>
+        <div class="msg" id="camMsg">
+          <span class="logo-slot"></span>
+          <div>Kuya K is ready to watch you 👀</div>
+          <button class="btn big" id="enableBtn">TURN ON CAMERA</button>
+        </div>
       </div>
-      <div class="shotlabel" id="shotLabel">Photo 1 of 4</div>
-      <div class="count" id="count">3</div>
     </div>
 
     <div class="controls">
       <button class="btn big" id="startBtn" disabled>📸 START</button>
-      <select class="btn ghost" id="timerSel" title="Countdown">
-        <option value="3">3s timer</option>
-        <option value="5" selected>5s timer</option>
-        <option value="10">10s timer</option>
+      <select class="btn" id="timerSel" title="Countdown">
+        <option value="3">⏱ 3s</option>
+        <option value="5" selected>⏱ 5s</option>
+        <option value="10">⏱ 10s</option>
       </select>
-      <button class="btn ghost" id="flipBtn" title="Switch camera">🔄 Switch camera</button>
-      <button class="btn ghost" id="mirrorBtn" title="Mirror">↔️ Mirror: on</button>
-      <button class="btn ghost" id="soundBtn">🔊 Sound: on</button>
-      <button class="btn ghost" id="galleryBtn"><span>🖼️ Gallery</span><span class="pill" id="gCount">0</span></button>
-      <button class="btn ghost" id="fsBtn">⛶ Fullscreen</button>
+      <button class="btn" id="flipBtn">🔄 Switch camera</button>
+      <button class="btn" id="mirrorBtn">↔️ Mirror: on</button>
+      <button class="btn" id="soundBtn">🔊 Sound: on</button>
+      <button class="btn" id="galleryBtn"><span>🖼️ Gallery</span><span class="pill" id="gCount">0</span></button>
+      <button class="btn" id="fsBtn">⛶ Fullscreen</button>
     </div>
-    <div class="hint desk">Press <kbd>Space</kbd> to start · 4 photos, one strip · strips are saved in the Gallery on this device</div>
+    <div class="hint desk">Press <kbd>Space</kbd> to start · 4 shots, 1 strip · all strips stay in the Gallery on this device</div>
   </section>
 
   <aside class="side">
     <div class="mini" id="mini">
-      <div class="slot">1</div><div class="slot">2</div><div class="slot">3</div><div class="slot">4</div>
+      <div class="slot">CAM 1</div><div class="slot">CAM 2</div><div class="slot">CAM 3</div><div class="slot">CAM 4</div>
       <div class="foot"><img src="assets/badge.png" alt=""></div>
     </div>
-    <div class="lbl">your strip ✨</div>
+    <div class="lbl">&gt; your strip_</div>
   </aside>
 </div>
 
@@ -185,15 +268,14 @@
 <div class="overlay" id="result">
   <img class="strip" id="stripImg" alt="Your photo strip">
   <div class="panel">
-    <h2>LOOKIN' FOXY!</h2>
-    <p>Your strip is saved in the Gallery. Grab a copy:</p>
-    <div class="row">
-      <button class="btn big" id="dlBtn">⬇️ Download</button>
-    </div>
+    <div class="kicker">&gt; KUYA K HAS DECIDED...</div>
+    <h2 id="verdict">SAFE KA, HOUSEMATE!</h2>
+    <p>Your strip is saved in the Gallery. Kunin mo na:</p>
+    <div class="row"><button class="btn big" id="dlBtn">⬇ DOWNLOAD</button></div>
     <div class="row">
       <button class="btn" id="shareBtn">📤 Share</button>
       <button class="btn" id="printBtn">🖨️ Print</button>
-      <button class="btn ghost" id="againBtn">🔁 Take another</button>
+      <button class="btn" id="againBtn">🔁 Next housemates</button>
     </div>
     <div class="timer" id="autoClose"></div>
   </div>
@@ -202,10 +284,10 @@
 <!-- gallery -->
 <div class="gallery" id="gallery">
   <div class="top">
-    <h2>GALLERY</h2>
-    <button class="btn" id="zipBtn">⬇️ Download all (ZIP)</button>
-    <button class="btn ghost" id="clearBtn">🗑️ Clear all</button>
-    <button class="btn ghost" id="closeGal">✕ Close</button>
+    <h2>GALLERY <span>// HOUSEMATE ARCHIVE</span></h2>
+    <button class="btn" id="zipBtn">⬇ Download all (ZIP)</button>
+    <button class="btn" id="clearBtn">🗑️ Clear all</button>
+    <button class="btn" id="closeGal">✕ Close</button>
   </div>
   <div class="grid" id="grid"></div>
 </div>
@@ -215,46 +297,51 @@
 <script src="assets/js/jszip.min.js"></script>
 <script>
 /* =========================================================
-   Alpha Foxes Photobooth — CSC-SOC Year-End Party
+   BAHAY NI K — Alpha Foxes Photobooth (CSC-SOC Year-End Party)
    ========================================================= */
 const $ = id => document.getElementById(id);
 const video = $('video');
 
-/* ---------- strip geometry (designed on a 466 x 1398 grid, like the original strip) ---------- */
-const BASE_W = 466, BASE_H = 1398;
-const OUT_W = 1200;                       // export width in px (height = 3600)
-const S = OUT_W / BASE_W;
-const SLOTS = [88, 340, 592, 844].map(y => ({ x: 36, y, w: 394, h: 230 }));
-const PHOTO_ASPECT = 394 / 230;
-const SHOTS = 4;
-
-const state = {
-  stream: null, facing: 'user', mirror: true, sound: true,
-  busy: false, photos: [], lastBlob: null, lastName: '', autoTimer: null
-};
-
+/* logo: one SVG, used in the page and on the strip */
+const LOGO_SVG = $('logoTpl').innerHTML.trim();
+document.querySelectorAll('.logo-slot').forEach(s => s.innerHTML = LOGO_SVG);
+const logoImg = new Image();
+logoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG);
 const badge = new Image();
 badge.src = 'assets/badge.png';
 
-/* ---------- date ---------- */
-function stampDate(d = new Date()){
-  const p = n => String(n).padStart(2, '0');
-  return `${p(d.getMonth() + 1)}.${p(d.getDate())}.${d.getFullYear()}`;
+/* ---------- strip geometry (466 x 1398 design grid, exported at 1200 x 3600) ---------- */
+const BASE_W = 466, BASE_H = 1398;
+const OUT_W = 1200;
+const S = OUT_W / BASE_W;
+const SLOT_W = 394, SLOT_H = 222;
+const SLOTS = [176, 414, 652, 890].map(y => ({ x: 36, y, w: SLOT_W, h: SLOT_H }));
+const PHOTO_ASPECT = SLOT_W / SLOT_H;
+const SHOTS = 4;
+const PROMPTS = ['Housemates, pose!', 'Wacky naman!', 'Group hug, dali!', 'Last na! Pa-cute!'];
+const VERDICTS = ['SAFE KA, HOUSEMATE!', 'HINDI KA EVICTED!', 'BIG WINNER VIBES!', 'KUYA K APPROVES!'];
+
+const state = { stream: null, facing: 'user', mirror: true, sound: true, busy: false, photos: [], times: [], lastBlob: null, lastName: '', autoTimer: null };
+
+/* ---------- dates ---------- */
+const p2 = n => String(n).padStart(2, '0');
+const stampDate = (d = new Date()) => `${p2(d.getMonth() + 1)}.${p2(d.getDate())}.${d.getFullYear()}`;
+const stampTime = (d = new Date()) => `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+function dayLabel(d = new Date()){
+  // party runs Dec 21–22: Day 1 / Day 2
+  if (d.getMonth() === 11 && d.getDate() === 21) return 'DAY 1';
+  if (d.getMonth() === 11 && d.getDate() === 22) return 'DAY 2';
+  return stampDate(d);
 }
-$('dateLabel').textContent = `year-end party · ${stampDate()}`;
+setInterval(() => { $('hudClock').textContent = `${dayLabel()} · ${stampTime()}`; }, 1000);
+$('hudClock').textContent = `${dayLabel()} · ${stampTime()}`;
 
 /* ---------- camera ---------- */
 async function startCamera(){
   if (state.stream) state.stream.getTracks().forEach(t => t.stop());
-  if (!navigator.mediaDevices?.getUserMedia){
-    showCamMsg('This browser can\'t use the camera. Open the site over https in Chrome or Safari.');
-    return;
-  }
+  if (!navigator.mediaDevices?.getUserMedia){ showCamMsg('This browser can\'t use the camera. Open the site in Chrome or Safari (https).'); return; }
   try{
-    state.stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }
-    });
+    state.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1080 } } });
     video.srcObject = state.stream;
     await video.play();
     $('camMsg').classList.add('hidden');
@@ -262,13 +349,13 @@ async function startCamera(){
     applyMirror();
   }catch(err){
     console.error(err);
-    showCamMsg('Camera blocked 😿 Allow camera access in the browser bar, then tap retry.', true);
+    showCamMsg('Camera blocked 😿 Allow camera access in the address bar, then retry.', true);
   }
 }
 function showCamMsg(text, retry){
   const m = $('camMsg');
   m.classList.remove('hidden');
-  m.innerHTML = `<div>${text}</div>` + (retry ? '<button class="btn big" id="retryBtn">Retry</button>' : '');
+  m.innerHTML = LOGO_SVG.replace('<svg', '<svg style="width:90px;height:90px"') + `<div>${text}</div>` + (retry ? '<button class="btn big" id="retryBtn">RETRY</button>' : '');
   if (retry) $('retryBtn').onclick = startCamera;
   $('startBtn').disabled = true;
 }
@@ -276,83 +363,74 @@ function applyMirror(){
   video.classList.toggle('mirror', state.mirror);
   $('mirrorBtn').textContent = `↔️ Mirror: ${state.mirror ? 'on' : 'off'}`;
 }
-
-/* grab the current video frame, center-cropped to the slot aspect */
 function grabFrame(){
   const vw = video.videoWidth, vh = video.videoHeight;
   let sw = vw, sh = vw / PHOTO_ASPECT;
   if (sh > vh){ sh = vh; sw = vh * PHOTO_ASPECT; }
-  const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
   const c = document.createElement('canvas');
-  c.width = Math.round(SLOTS[0].w * S);
-  c.height = Math.round(SLOTS[0].h * S);
+  c.width = Math.round(SLOT_W * S); c.height = Math.round(SLOT_H * S);
   const ctx = c.getContext('2d');
   if (state.mirror){ ctx.translate(c.width, 0); ctx.scale(-1, 1); }
-  ctx.drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  ctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, c.width, c.height);
   return c;
 }
 
-/* ---------- sounds (generated, no files needed) ---------- */
+/* ---------- sounds ---------- */
 let actx;
-function audio(){ return actx || (actx = new (window.AudioContext || window.webkitAudioContext)()); }
+const audio = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
 function beep(freq = 880, dur = .12){
   if (!state.sound) return;
   const a = audio(), o = a.createOscillator(), g = a.createGain();
-  o.frequency.value = freq; o.type = 'sine';
-  g.gain.setValueAtTime(.25, a.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001, a.currentTime + dur);
+  o.frequency.value = freq; o.type = 'square';
+  g.gain.setValueAtTime(.08, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + dur);
   o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
 }
 function shutter(){
   if (!state.sound) return;
   const a = audio(), len = a.sampleRate * .18, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-  const s = a.createBufferSource(), g = a.createGain();
-  s.buffer = buf; g.gain.value = .5; s.connect(g).connect(a.destination); s.start();
+  const s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = .5; s.connect(g).connect(a.destination); s.start();
 }
-
+function fanfare(){
+  if (!state.sound) return;
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .18), i * 110));
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- session ---------- */
 async function runSession(){
   if (state.busy || !state.stream) return;
-  state.busy = true;
-  state.photos = [];
-  resetMini();
-  toggleControls(true);
-  const secs = +$('timerSel').value;
-  const label = $('shotLabel'), count = $('count');
+  state.busy = true; state.photos = []; state.times = [];
+  resetMini(); toggleControls(true);
+  const secs = +$('timerSel').value, prompt = $('prompt'), count = $('count');
 
   for (let i = 0; i < SHOTS; i++){
-    label.textContent = `Photo ${i + 1} of ${SHOTS}`;
-    label.classList.add('show');
+    $('hudCam').textContent = `CAM 0${i + 1} · SHOT ${i + 1}/${SHOTS}`;
+    prompt.textContent = PROMPTS[i]; prompt.classList.add('show');
     for (let s = secs; s >= 1; s--){
       count.textContent = s;
       count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
-      beep(s === 1 ? 1100 : 760);
+      beep(s === 1 ? 1200 : 700);
       await sleep(1000);
     }
     count.classList.remove('pop');
     const frame = grabFrame();
     shutter();
     const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-    state.photos.push(frame);
+    state.photos.push(frame); state.times.push(new Date());
     fillMini(i, frame);
-    await sleep(i < SHOTS - 1 ? 1300 : 600);
+    prompt.classList.remove('show');
+    await sleep(i < SHOTS - 1 ? 1200 : 500);
   }
-  label.classList.remove('show');
-
-  const strip = await drawStrip(state.photos);
+  $('hudCam').textContent = 'CAM 01 · CONFESSION ROOM';
+  const strip = await drawStrip(state.photos, state.times);
   await showResult(strip);
+  fanfare();
   toggleControls(false);
   state.busy = false;
 }
-function toggleControls(disabled){
-  ['startBtn','timerSel','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = disabled);
-}
-function resetMini(){
-  document.querySelectorAll('#mini .slot').forEach((s, i) => s.innerHTML = i + 1);
-}
+function toggleControls(dis){ ['startBtn','timerSel','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = dis); }
+function resetMini(){ document.querySelectorAll('#mini .slot').forEach((s, i) => s.innerHTML = `CAM ${i + 1}`); }
 function fillMini(i, canvas){
   const slot = document.querySelectorAll('#mini .slot')[i];
   const img = new Image(); img.src = canvas.toDataURL('image/jpeg', .7);
@@ -360,185 +438,183 @@ function fillMini(i, canvas){
 }
 
 /* =========================================================
-   STRIP RENDERER — orange checker frame, paws, confetti,
-   date on top, ALPHA [badge] FOXES at the bottom
+   STRIP RENDERER — "Bahay ni K" TV look
+   header: eye-house mark + BAHAY NI K
+   4 CCTV-style shots (REC, CAM no., time)
+   footer: Alpha Foxes lower-third + LIVE ticker
    ========================================================= */
 function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-
 function roundRect(ctx, x, y, w, h, r){
   ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
-
-function paw(ctx, x, y, size, rot, alpha){
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#ffd9bd';
-  ctx.beginPath(); ctx.ellipse(0, size * .35, size * .48, size * .38, 0, 0, Math.PI * 2); ctx.fill();
-  [[-.55, -.15, .17, .22], [-.2, -.45, .17, .24], [.2, -.45, .17, .24], [.55, -.15, .17, .22]].forEach(([tx, ty, rx, ry]) => {
-    ctx.beginPath(); ctx.ellipse(tx * size, ty * size, rx * size, ry * size, tx * .5, 0, Math.PI * 2); ctx.fill();
-  });
-  ctx.restore();
+function goldGrad(ctx, y0, y1){
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, '#ffe08a'); g.addColorStop(.55, '#ffc83d'); g.addColorStop(1, '#ff9d1f');
+  return g;
 }
 
-function stretchedWord(ctx, word, cx, top, height, maxW){
-  // tall condensed white letters with an orange outline, like the original strip
-  // render the stretched word once on its own canvas, then stamp it around itself for an even outline
-  const pad = 8, k = S;                                // work in output pixels
-  const off = document.createElement('canvas');
-  off.width = Math.ceil((maxW + pad * 2) * k); off.height = Math.ceil((height + pad * 2) * k);
-  const o = off.getContext('2d');
-  o.font = `100px Anton, Impact, sans-serif`;
-  const m = o.measureText(word);
-  const capH = m.actualBoundingBoxAscent || 74;
-  o.setTransform((maxW / m.width) * k, 0, 0, (height / capH) * k, (pad + maxW / 2) * k, (pad + height) * k);
-  o.textAlign = 'center'; o.textBaseline = 'alphabetic';
-  o.fillStyle = '#fff'; o.fillText(word, 0, 0);
-
-  const tint = (color) => {
-    const t = document.createElement('canvas'); t.width = off.width; t.height = off.height;
-    const tc = t.getContext('2d'); tc.drawImage(off, 0, 0);
-    tc.globalCompositeOperation = 'source-in'; tc.fillStyle = color; tc.fillRect(0, 0, t.width, t.height);
-    return t;
-  };
-  const orange = tint('#ff5a00'), shadow = tint('rgba(130,35,0,.45)');
-  const x0 = cx - maxW / 2 - pad, y0 = top - pad, w = off.width / k, h = off.height / k;
-  ctx.drawImage(shadow, x0 + 2, y0 + 4, w, h);
-  for (let a = 0; a < 16; a++){
-    const ang = a / 16 * Math.PI * 2;
-    ctx.drawImage(orange, x0 + Math.cos(ang) * 2.6, y0 + Math.sin(ang) * 2.6, w, h);
-  }
-  ctx.drawImage(off, x0, y0, w, h);
-}
-
-async function drawStrip(photos){
-  try{ await document.fonts.load('100px Anton'); await document.fonts.load('600 40px Caveat'); }catch(e){}
-  if (!badge.complete) await new Promise(r => { badge.onload = r; badge.onerror = r; });
+async function drawStrip(photos, times = []){
+  try{ await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('40px VT323'), document.fonts.load('800 20px Poppins')]); }catch(e){}
+  await Promise.all([logoImg, badge].map(im => im.complete && im.naturalWidth ? null : new Promise(r => { im.onload = r; im.onerror = r; })));
 
   const c = document.createElement('canvas');
   c.width = OUT_W; c.height = Math.round(BASE_H * S);
   const ctx = c.getContext('2d');
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  const R = rng(20261221);
+  const R = rng(2026122122);
+  const now = times[0] || new Date();
 
-  /* 1. checkerboard */
-  const sq = 77.6;
-  for (let y = 0; y * sq < BASE_H; y++){
-    for (let x = 0; x * sq < BASE_W; x++){
-      ctx.fillStyle = (x + y) % 2 ? '#ff8a3d' : '#ff6a10';
-      ctx.fillRect(x * sq, y * sq, sq + .5, sq + .5);
-    }
-  }
-  /* soft light sweep */
-  const g = ctx.createLinearGradient(0, 0, BASE_W, BASE_H);
-  g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,20,0,.10)');
+  /* background: studio night gradient */
+  let g = ctx.createLinearGradient(0, 0, 0, BASE_H);
+  g.addColorStop(0, '#1f2f8f'); g.addColorStop(.45, '#1a1f5e'); g.addColorStop(1, '#3a2088');
   ctx.fillStyle = g; ctx.fillRect(0, 0, BASE_W, BASE_H);
 
-  /* 2. paw prints near the top + a few scattered */
-  [[52, 28, 30, .5], [148, 12, 26, -.3], [345, 14, 28, .4], [430, 46, 30, -.5], [40, 125, 22, .2],
-   [440, 700, 20, -.4], [18, 1040, 18, .6], [452, 1110, 20, -.2]].forEach(([x, y, s, r]) => paw(ctx, x, y, s, r, .85));
+  /* spotlight glows */
+  [[60, -20, 260, 'rgba(255,200,61,.30)'], [420, -20, 260, 'rgba(150,120,255,.35)'], [233, 1400, 380, 'rgba(255,106,19,.35)']].forEach(([x, y, r, col]) => {
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, BASE_W, BASE_H);
+  });
 
-  /* 3. translucent panel behind the photos */
-  ctx.save();
-  roundRect(ctx, 17, 60, 432, 1072, 14);
-  ctx.fillStyle = 'rgba(255,186,110,.62)'; ctx.fill();
+  /* light beams */
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  [[40, .35], [426, -.35]].forEach(([x, ang]) => {
+    ctx.save(); ctx.translate(x, -10); ctx.rotate(ang);
+    const bg = ctx.createLinearGradient(0, 0, 0, 900);
+    bg.addColorStop(0, 'rgba(255,230,170,.16)'); bg.addColorStop(1, 'rgba(255,230,170,0)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(110, 900); ctx.lineTo(-110, 900); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
   ctx.restore();
 
-  /* 4. bokeh dots */
-  for (let i = 0; i < 26; i++){
-    ctx.globalAlpha = .18 + R() * .2;
-    ctx.fillStyle = '#ffe3a8';
-    ctx.beginPath(); ctx.arc(R() * BASE_W, R() * 140, 3 + R() * 7, 0, Math.PI * 2); ctx.fill();
+  /* dot grid + sparkles */
+  ctx.fillStyle = 'rgba(255,255,255,.10)';
+  for (let y = 8; y < BASE_H; y += 14) for (let x = 8; x < BASE_W; x += 14) ctx.fillRect(x, y, 1, 1);
+  for (let i = 0; i < 40; i++){
+    const x = R() * BASE_W, y = R() * BASE_H, s = 1 + R() * 2.4;
+    ctx.globalAlpha = .4 + R() * .6; ctx.fillStyle = R() > .5 ? '#ffe08a' : '#ffffff';
+    ctx.beginPath(); ctx.moveTo(x, y - s * 2); ctx.lineTo(x + s * .5, y); ctx.lineTo(x, y + s * 2); ctx.lineTo(x - s * .5, y); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - s * 2, y); ctx.lineTo(x, y + s * .5); ctx.lineTo(x + s * 2, y); ctx.lineTo(x, y - s * .5); ctx.closePath(); ctx.fill();
   }
   ctx.globalAlpha = 1;
 
-  /* 5. date */
-  ctx.fillStyle = '#fff7ee';
-  ctx.font = '600 26px Caveat, cursive';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(140,40,0,.35)'; ctx.shadowBlur = 4;
-  ctx.fillText(stampDate(), BASE_W / 2, 36);
-  ctx.shadowBlur = 0;
+  /* ---- header ---- */
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,61,.6)'; ctx.shadowBlur = 18;
+  if (logoImg.naturalWidth || logoImg.width) ctx.drawImage(logoImg, 30, 22, 118, 118);
+  ctx.restore();
 
-  /* 6. photos */
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = '400 76px Anton, Impact, sans-serif';
+  const tw = ctx.measureText('BAHAY NI K').width, fit = Math.min(1, 284 / tw);
+  ctx.save(); ctx.translate(160, 102); ctx.scale(fit, 1);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText('BAHAY NI K', 2, 4);
+  ctx.fillStyle = goldGrad(ctx, -62, 2); ctx.fillText('BAHAY NI K', 0, 0);
+  ctx.restore();
+  ctx.font = '800 13.5px Poppins, sans-serif'; ctx.fillStyle = '#fff';
+  ctx.fillText('A L P H A   F O X E S   P H O T O B O O T H', 162, 128);
+
+  // LIVE chip + date
+  roundRect(ctx, 162, 138, 46, 18, 3); ctx.fillStyle = '#ff2d3d'; ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(171, 147, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '800 11px Poppins, sans-serif'; ctx.fillText('LIVE', 178, 151.5);
+  ctx.font = '400 20px VT323, monospace'; ctx.fillStyle = '#ffe08a';
+  const dl = dayLabel(now); ctx.fillText(dl.startsWith('DAY') ? `${dl} · ${stampDate(now)}` : stampDate(now), 216, 153);
+
+  /* ---- photos as CCTV feeds ---- */
   SLOTS.forEach((s, i) => {
-    ctx.save();
-    ctx.shadowColor = 'rgba(110,30,0,.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-    roundRect(ctx, s.x - 3, s.y - 3, s.w + 6, s.h + 6, 7);
-    ctx.fillStyle = '#ffe7cf'; ctx.fill();
-    ctx.restore();
-    ctx.save();
-    roundRect(ctx, s.x, s.y, s.w, s.h, 5); ctx.clip();
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+    roundRect(ctx, s.x - 6, s.y - 6, s.w + 12, s.h + 12, 9);
+    ctx.fillStyle = '#0d1236'; ctx.fill(); ctx.restore();
+    roundRect(ctx, s.x - 6, s.y - 6, s.w + 12, s.h + 12, 9);
+    ctx.lineWidth = 2; ctx.strokeStyle = goldGrad(ctx, s.y - 6, s.y + s.h + 6); ctx.stroke();
+
+    ctx.save(); roundRect(ctx, s.x, s.y, s.w, s.h, 4); ctx.clip();
     if (photos[i]) ctx.drawImage(photos[i], s.x, s.y, s.w, s.h);
-    else { ctx.fillStyle = '#5a2a10'; ctx.fillRect(s.x, s.y, s.w, s.h); }
+    else { ctx.fillStyle = '#20264f'; ctx.fillRect(s.x, s.y, s.w, s.h); }
+    ctx.fillStyle = 'rgba(0,0,0,.07)';
+    for (let y = s.y; y < s.y + s.h; y += 3) ctx.fillRect(s.x, y, s.w, 1);
+    const vg = ctx.createRadialGradient(s.x + s.w / 2, s.y + s.h / 2, s.h * .45, s.x + s.w / 2, s.y + s.h / 2, s.w * .62);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = vg; ctx.fillRect(s.x, s.y, s.w, s.h);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8;
+    const k = 14, m = 7;
+    [[s.x + m, s.y + m, 1, 1], [s.x + s.w - m, s.y + m, -1, 1], [s.x + m, s.y + s.h - m, 1, -1], [s.x + s.w - m, s.y + s.h - m, -1, -1]].forEach(([x, y, dx, dy]) => {
+      ctx.beginPath(); ctx.moveTo(x, y + k * dy); ctx.lineTo(x, y); ctx.lineTo(x + k * dx, y); ctx.stroke();
+    });
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 3;
+    ctx.font = '400 17px VT323, monospace'; ctx.textBaseline = 'top';
+    ctx.fillStyle = '#ff2d3d'; ctx.beginPath(); ctx.arc(s.x + 23, s.y + 22, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('REC', s.x + 30, s.y + 14);
+    ctx.textAlign = 'right'; ctx.fillText(`CAM 0${i + 1}`, s.x + s.w - 24, s.y + 14);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left'; ctx.fillText(stampTime(times[i] || now), s.x + 24, s.y + s.h - 14);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffe08a'; ctx.fillText('BAHAY NI K', s.x + s.w - 24, s.y + s.h - 14);
     ctx.restore();
   });
 
-  /* 7. confetti squares along the edges */
-  const conf = ['#e8202a', '#ff3b1f', '#ffffff', '#ffd23f', '#ff9f43'];
-  for (let i = 0; i < 70; i++){
-    const side = R();
-    let x, y;
-    if (side < .35){ x = 2 + R() * 30; y = 300 + R() * 1050; }
-    else if (side < .7){ x = BASE_W - 32 + R() * 30; y = 300 + R() * 1050; }
-    else { x = 20 + R() * (BASE_W - 40); y = 1085 + R() * 80; }
-    const s = 2.5 + R() * 5;
-    ctx.globalAlpha = .55 + R() * .45;
-    ctx.fillStyle = conf[Math.floor(R() * conf.length)];
-    ctx.fillRect(x, y, s, s);
-  }
-  ctx.globalAlpha = 1;
+  /* ---- footer: lower third ---- */
+  const fy = 1160;
+  const bx = 150, by = fy + 30, bw = 300, bh = 62;
+  g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+  g.addColorStop(0, '#ff6a13'); g.addColorStop(1, '#ff9d1f');
+  ctx.save(); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw - 16, by + bh); ctx.lineTo(bx, by + bh); ctx.closePath();
+  ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 10; ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#fff'; ctx.font = '400 50px Anton, Impact, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('ALPHA FOXES', bx + 22, by + 52);
+  ctx.beginPath(); ctx.moveTo(bx, by + bh); ctx.lineTo(bx + 250, by + bh); ctx.lineTo(bx + 240, by + bh + 26); ctx.lineTo(bx, by + bh + 26); ctx.closePath();
+  ctx.fillStyle = '#0d1236'; ctx.fill();
+  ctx.fillStyle = '#ffe08a'; ctx.font = '800 12px Poppins, sans-serif';
+  ctx.fillText('OFFICIAL HOUSEMATES · YEAR-END 2026', bx + 22, by + bh + 17.5);
+  // badge on top of the bar
+  ctx.save(); ctx.shadowColor = 'rgba(255,106,19,.7)'; ctx.shadowBlur = 22;
+  ctx.beginPath(); ctx.arc(96, fy + 74, 70, 0, Math.PI * 2); ctx.fillStyle = '#ff7a1a'; ctx.fill(); ctx.restore();
+  if (badge.naturalWidth) ctx.drawImage(badge, 26, fy + 4, 140, 140);
 
-  /* 8. footer: ALPHA  [badge]  FOXES */
-  const bc = { x: BASE_W / 2, y: 1252, r: 96 };
-  ctx.save();
-  ctx.shadowColor = 'rgba(110,30,0,.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
-  ctx.beginPath(); ctx.arc(bc.x, bc.y, bc.r, 0, Math.PI * 2); ctx.fillStyle = '#ff7a1a'; ctx.fill();
-  ctx.restore();
-  if (badge.naturalWidth) ctx.drawImage(badge, bc.x - bc.r, bc.y - bc.r, bc.r * 2, bc.r * 2);
+  const ty = 1336;
+  ctx.fillStyle = 'rgba(5,7,26,.85)'; ctx.fillRect(0, ty, BASE_W, 34);
+  ctx.fillStyle = '#ff2d3d'; ctx.fillRect(0, ty, 70, 34);
+  ctx.fillStyle = '#fff'; ctx.font = '800 14px Poppins, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('● LIVE', 35, ty + 22);
+  ctx.textAlign = 'left'; ctx.font = '400 19px VT323, monospace'; ctx.fillStyle = '#fff';
+  ctx.fillText('CSC-SOC · KUYA K IS WATCHING · DEC 21–22', 82, ty + 23, BASE_W - 96);
+  ctx.fillStyle = goldGrad(ctx, ty - 2, ty); ctx.fillRect(0, ty - 2, BASE_W, 2);
 
-  stretchedWord(ctx, 'ALPHA', 73, 1168, 150, 116);
-  stretchedWord(ctx, 'FOXES', BASE_W - 73, 1168, 150, 116);
+  ctx.strokeStyle = 'rgba(255,200,61,.55)'; ctx.lineWidth = 2;
+  roundRect(ctx, 6, 6, BASE_W - 12, BASE_H - 12, 10); ctx.stroke();
 
   return c;
 }
 
-/* ---------- result screen ---------- */
-function canvasToBlob(c){ return new Promise(r => c.toBlob(r, 'image/jpeg', .93)); }
-
+/* ---------- result ---------- */
+const canvasToBlob = c => new Promise(r => c.toBlob(r, 'image/jpeg', .93));
 async function showResult(canvas){
-  const blob = await canvasToBlob(canvas);
-  const url = URL.createObjectURL(blob);
-  const now = new Date();
+  const blob = await canvasToBlob(canvas), url = URL.createObjectURL(blob), now = new Date();
   state.lastBlob = blob;
-  state.lastName = `AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${now.toTimeString().slice(0, 8).replace(/:/g, '')}.jpg`;
-  $('stripImg').src = url;
-  $('printImg').src = url;
+  state.lastName = `BahayNiK_AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${stampTime(now).replace(/:/g, '')}.jpg`;
+  $('stripImg').src = url; $('printImg').src = url;
+  $('verdict').textContent = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
   $('result').classList.add('show');
   $('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [new File([blob], 'x.jpg', { type: 'image/jpeg' })] })) ? '' : 'none';
   await saveStrip(state.lastName, blob);
   startAutoClose();
 }
-function closeResult(){
-  $('result').classList.remove('show');
-  clearInterval(state.autoTimer);
-  resetMini();
-}
+function closeResult(){ $('result').classList.remove('show'); clearInterval(state.autoTimer); resetMini(); }
 function startAutoClose(){
-  // returns to the camera after 90s so the next group can go (kiosk mode)
-  let left = 90;
-  clearInterval(state.autoTimer);
-  const tick = () => { $('autoClose').textContent = `Back to the camera in ${left}s`; if (left-- <= 0) closeResult(); };
+  let left = 90; clearInterval(state.autoTimer);
+  const tick = () => { $('autoClose').textContent = `> back to the camera in ${left}s`; if (left-- <= 0) closeResult(); };
   tick(); state.autoTimer = setInterval(tick, 1000);
 }
 function download(blob, name){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-/* ---------- gallery (IndexedDB, stays on this device) ---------- */
+/* ---------- gallery (IndexedDB on this device) ---------- */
 let dbp;
 function db(){
   return dbp || (dbp = new Promise((res, rej) => {
@@ -550,29 +626,20 @@ function db(){
 async function tx(mode, fn){
   const d = await db();
   return new Promise((res, rej) => {
-    const t = d.transaction('strips', mode), st = t.objectStore('strips');
-    const out = fn(st);
-    t.oncomplete = () => res(out && out.result !== undefined ? out.result : out);
-    t.onerror = () => rej(t.error);
+    const t = d.transaction('strips', mode), out = fn(t.objectStore('strips'));
+    t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error);
   });
 }
-async function saveStrip(name, blob){
-  try{ await tx('readwrite', st => st.add({ name, blob, at: Date.now() })); }catch(e){ console.warn('save failed', e); }
-  refreshCount();
-}
+async function saveStrip(name, blob){ try{ await tx('readwrite', st => st.add({ name, blob, at: Date.now() })); }catch(e){ console.warn(e); } refreshCount(); }
 async function allStrips(){ try{ return await tx('readonly', st => st.getAll()); }catch(e){ return []; } }
 async function refreshCount(){ $('gCount').textContent = (await allStrips()).length; }
-
 async function openGallery(){
-  const items = (await allStrips()).reverse();
-  const grid = $('grid'); grid.innerHTML = '';
-  if (!items.length) grid.innerHTML = '<div class="empty">No strips yet — go take some! 🦊</div>';
+  const items = (await allStrips()).reverse(), grid = $('grid'); grid.innerHTML = '';
+  if (!items.length) grid.innerHTML = '<div class="empty">Wala pang housemates dito. Go take some! 🦊</div>';
   items.forEach(it => {
     const fig = document.createElement('figure');
-    const img = new Image(); img.src = URL.createObjectURL(it.blob); img.title = 'Download';
-    img.onclick = () => download(it.blob, it.name);
-    const cap = document.createElement('figcaption');
-    cap.textContent = new Date(it.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const img = new Image(); img.src = URL.createObjectURL(it.blob); img.title = 'Download'; img.onclick = () => download(it.blob, it.name);
+    const cap = document.createElement('figcaption'); cap.textContent = `${dayLabel(new Date(it.at))} · ${stampTime(new Date(it.at)).slice(0, 5)}`;
     const del = document.createElement('button'); del.className = 'del'; del.textContent = '×'; del.title = 'Delete';
     del.onclick = async () => { if (confirm('Delete this strip?')){ await tx('readwrite', st => st.delete(it.id)); openGallery(); refreshCount(); } };
     fig.append(img, cap, del); grid.appendChild(fig);
@@ -582,13 +649,11 @@ async function openGallery(){
 async function zipAll(){
   const items = await allStrips();
   if (!items.length) return alert('No strips yet.');
-  if (!window.JSZip) return alert('ZIP tool didn\'t load (no internet?). Tap each strip to download instead.');
+  if (!window.JSZip) return alert('ZIP tool didn\'t load. Tap each strip to download instead.');
   $('zipBtn').disabled = true; $('zipBtn').textContent = 'Zipping…';
-  const zip = new JSZip();
-  items.forEach(it => zip.file(it.name, it.blob));
-  const out = await zip.generateAsync({ type: 'blob' });
-  download(out, `AlphaFoxes_Photobooth_${stampDate().replace(/\./g, '-')}.zip`);
-  $('zipBtn').disabled = false; $('zipBtn').textContent = '⬇️ Download all (ZIP)';
+  const zip = new JSZip(); items.forEach(it => zip.file(it.name, it.blob));
+  download(await zip.generateAsync({ type: 'blob' }), `BahayNiK_AlphaFoxes_${stampDate().replace(/\./g, '-')}.zip`);
+  $('zipBtn').disabled = false; $('zipBtn').textContent = '⬇ Download all (ZIP)';
 }
 
 /* ---------- wire up ---------- */
@@ -601,19 +666,12 @@ $('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen(
 $('galleryBtn').onclick = openGallery;
 $('closeGal').onclick = () => $('gallery').classList.remove('show');
 $('zipBtn').onclick = zipAll;
-$('clearBtn').onclick = async () => {
-  if (confirm('Delete ALL strips saved on this device? Download them first if you need them.')){
-    await tx('readwrite', st => st.clear()); openGallery(); refreshCount();
-  }
-};
+$('clearBtn').onclick = async () => { if (confirm('Delete ALL strips on this device? Download them first if you need them.')){ await tx('readwrite', st => st.clear()); openGallery(); refreshCount(); } };
 $('dlBtn').onclick = () => state.lastBlob && download(state.lastBlob, state.lastName);
-$('shareBtn').onclick = async () => {
-  try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Alpha Foxes Photobooth' }); }catch(e){}
-};
+$('shareBtn').onclick = async () => { try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Bahay ni K Photobooth' }); }catch(e){} };
 $('printBtn').onclick = () => window.print();
 $('againBtn').onclick = closeResult;
 $('result').addEventListener('pointerdown', () => startAutoClose());
-
 document.addEventListener('keydown', e => {
   if (e.code === 'Space' || e.code === 'Enter'){
     if ($('gallery').classList.contains('show')) return;
@@ -623,20 +681,18 @@ document.addEventListener('keydown', e => {
   }
   if (e.code === 'Escape'){ $('gallery').classList.remove('show'); if ($('result').classList.contains('show')) closeResult(); }
 });
-
 refreshCount();
-// try to start straight away if permission was already granted
 navigator.permissions?.query({ name: 'camera' }).then(p => { if (p.state === 'granted') startCamera(); }).catch(() => {});
 
-/* test hook: render a strip from sample images without a camera (?demo) */
+/* test hook: build a strip from sample images without a camera */
 window.__demoStrip = async (imgs) => {
   const photos = imgs.map(src => {
-    const c = document.createElement('canvas'); c.width = Math.round(394 * S); c.height = Math.round(230 * S);
-    const x = c.getContext('2d'); const w = src.width, h = src.height;
+    const c = document.createElement('canvas'); c.width = Math.round(SLOT_W * S); c.height = Math.round(SLOT_H * S);
+    const x = c.getContext('2d'), w = src.width, h = src.height;
     let sw = w, sh = w / PHOTO_ASPECT; if (sh > h){ sh = h; sw = h * PHOTO_ASPECT; }
     x.drawImage(src, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, c.width, c.height); return c;
   });
-  return (await drawStrip(photos)).toDataURL('image/jpeg', .9);
+  return (await drawStrip(photos, [0, 1, 2, 3].map(i => new Date(2026, 11, 21, 21, 4, 10 + i * 7)))).toDataURL('image/jpeg', .9);
 };
 </script>
 </body>
