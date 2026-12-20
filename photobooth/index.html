@@ -83,11 +83,6 @@
   .cam .msg.hidden{display:none}
   .cam .msg img{width:120px;height:120px;filter:drop-shadow(0 0 20px rgba(255,200,61,.45))}
 
-  .prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:2;white-space:nowrap;
-    font-family:'Anton';font-size:clamp(26px,3.6vw,52px);letter-spacing:1px;color:#fff;
-    background:linear-gradient(90deg,var(--violet),var(--royal));padding:6px 26px;border-radius:4px;border-left:8px solid var(--gold);
-    box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s, transform .25s}
-  .prompt.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
   .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;
     font-family:'Anton',sans-serif;font-size:min(30vh,240px);color:var(--gold);
     text-shadow:0 0 30px rgba(255,200,61,.8),0 8px 0 rgba(0,0,0,.4);opacity:0}
@@ -233,7 +228,6 @@
           <div class="bl" id="hudClock">--:--:--</div>
           <div class="br">BAHAY NI KITT</div>
         </div>
-        <div class="prompt" id="prompt">Housemates, pose!</div>
         <div class="count" id="count">3</div>
         <div class="msg" id="camMsg">
           <img src="assets/logo.png" alt="">
@@ -318,7 +312,6 @@ const SLOTS = [176, 414, 652, 890].map(y => ({ x: 36, y, w: SLOT_W, h: SLOT_H })
 const PHOTO_ASPECT = SLOT_W / SLOT_H;
 const SHOTS = 4;
 const TIMERS = [3, 5, 10];
-const PROMPTS = ['Housemates, pose!', 'Wacky naman!', 'Group hug, dali!', 'Last na! Pa-cute!'];
 const VERDICTS = ['SAFE KA, HOUSEMATE!', 'HINDI KA EVICTED!', 'BIG WINNER VIBES!', 'KUYA KITT APPROVES!'];
 
 const state = { stream: null, facing: 'user', mirror: true, sound: true, timer: 5, busy: false, photos: [], times: [], lastBlob: null, lastName: '', autoTimer: null };
@@ -403,11 +396,10 @@ async function runSession(){
   if (state.busy || !state.stream) return;
   state.busy = true; state.photos = []; state.times = [];
   resetMini(); toggleControls(true);
-  const secs = state.timer, prompt = $('prompt'), count = $('count');
+  const secs = state.timer, count = $('count');
 
   for (let i = 0; i < SHOTS; i++){
     $('hudCam').textContent = `CAM 0${i + 1} · SHOT ${i + 1}/${SHOTS}`;
-    prompt.textContent = PROMPTS[i]; prompt.classList.add('show');
     for (let s = secs; s >= 1; s--){
       count.textContent = s;
       count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
@@ -420,7 +412,6 @@ async function runSession(){
     const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
     state.photos.push(frame); state.times.push(new Date());
     fillMini(i, frame);
-    prompt.classList.remove('show');
     await sleep(i < SHOTS - 1 ? 1200 : 500);
   }
   $('hudCam').textContent = 'CAM 01 · CONFESSION ROOM';
