@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bahay ni Kitt · Alpha Foxes Photobooth</title>
-<meta name="theme-color" content="#0b1030">
+<meta name="theme-color" content="#070a22">
 <link rel="icon" href="assets/logo.png">
 <style>
   @font-face{font-family:'Anton';src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -14,154 +14,164 @@
   @font-face{font-family:'Poppins';src:url(assets/fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
 
   :root{
-    --night:#080c26; --navy:#121a4a; --royal:#1f2f8f; --violet:#4a2a9c;
-    --gold:#ffc83d; --gold2:#ffe08a; --orange:#ff6a13; --red:#e01b2c; --white:#fff;
-    --panel:#0a0e2a; --line:rgba(255,200,61,.35);
+    --night:#070a22; --navy:#121a4a; --royal:#1f2f8f; --violet:#4a2a9c;
+    --gold:#ffc83d; --gold2:#ffe08a; --orange:#ff6a13; --red:#e01b2c; --green:#3dff7a;
+    --line:rgba(255,200,61,.35);
+    /* size of the capture window: fills the screen but keeps the strip photo shape */
+    --fw:min(88vw, calc((100vh - 230px) * 394 / 222));
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{
-    font-family:'Poppins',system-ui,sans-serif;color:var(--white);overflow:hidden;
-    background:
-      radial-gradient(ellipse 60% 50% at 15% -10%, rgba(255,200,61,.22), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 85% -10%, rgba(120,90,255,.35), transparent 60%),
-      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,106,19,.25), transparent 60%),
-      linear-gradient(180deg, var(--navy), var(--night) 70%);
-  }
-  .beams{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-  .beams i{position:absolute;top:-20%;width:26vw;height:140%;background:linear-gradient(180deg,rgba(255,230,160,.16),transparent 70%);
-    transform-origin:top center;filter:blur(6px);animation:sweep 9s ease-in-out infinite alternate}
-  .beams i:nth-child(1){left:6%;--a:-18deg;--b:8deg}
-  .beams i:nth-child(2){right:6%;--a:18deg;--b:-8deg;animation-delay:-4s;background:linear-gradient(180deg,rgba(150,120,255,.2),transparent 70%)}
-  @keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
-  .dots{position:fixed;inset:0;pointer-events:none;opacity:.35;
-    background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:28px 28px;
-    mask-image:linear-gradient(180deg,#000,transparent 60%)}
-
-  .app{position:relative;height:100%;display:grid;grid-template-columns:1fr auto;gap:28px;padding:20px 28px}
-
-  /* ---------- header ---------- */
-  header.brand{position:absolute;top:14px;left:28px;display:flex;align-items:center;gap:14px;z-index:5}
-  header.brand img{width:66px;height:66px;filter:drop-shadow(0 0 14px rgba(255,200,61,.45))}
-  header.brand h1{font-family:'Anton',sans-serif;font-weight:400;font-size:40px;line-height:.95;letter-spacing:1px;
-    background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#ff9d1f);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
-  header.brand small{display:block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-top:4px}
-  .live{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;
-    padding:3px 9px;border-radius:3px;margin-left:8px;vertical-align:middle}
-  .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-
-  /* ---------- camera monitor ---------- */
-  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:74px;min-width:0}
-  .monitor{
-    position:relative;width:100%;max-width:min(1100px,calc((100vh - 290px) * 394 / 222));
-    padding:14px;border-radius:20px;
-    background:linear-gradient(160deg,#2b347a,#141a44 60%);
-    box-shadow:0 0 0 2px rgba(255,200,61,.6), 0 0 40px rgba(255,200,61,.22), 0 24px 60px rgba(0,0,0,.55);
-  }
-  .cam{position:relative;width:100%;aspect-ratio:394/222;border-radius:10px;overflow:hidden;background:#05071a}
-  .cam video{width:100%;height:100%;object-fit:cover;display:block}
-  .cam video.mirror{transform:scaleX(-1)}
-  .hud{position:absolute;inset:0;pointer-events:none;font-family:'VT323',monospace;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.8)}
-  .hud .tl,.hud .tr,.hud .bl,.hud .br{position:absolute;font-size:clamp(18px,2.2vw,30px);line-height:1}
-  .hud .tl{top:18px;left:26px;display:flex;align-items:center;gap:8px}
-  .hud .tl b{width:14px;height:14px;border-radius:50%;background:#ff2d3d;box-shadow:0 0 10px #ff2d3d;animation:blink 1s steps(1) infinite}
-  .hud .tr{top:18px;right:26px}
-  .hud .bl{bottom:18px;left:26px}
-  .hud .br{bottom:18px;right:26px;color:var(--gold)}
-  .hud .corner{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.85)}
-  .hud .c1{top:10px;left:10px;border-right:0;border-bottom:0}
-  .hud .c2{top:10px;right:10px;border-left:0;border-bottom:0}
-  .hud .c3{bottom:10px;left:10px;border-right:0;border-top:0}
-  .hud .c4{bottom:10px;right:10px;border-left:0;border-top:0}
-  .scan{position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
-
-  .cam .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;font-weight:700;font-size:20px;
-    background:radial-gradient(circle at center,#1b2566,#05071a 75%);z-index:3}
-  .cam .msg.hidden{display:none}
-  .cam .msg img{width:120px;height:120px;filter:drop-shadow(0 0 20px rgba(255,200,61,.45))}
-
-  .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;
-    font-family:'Anton',sans-serif;font-size:min(30vh,240px);color:var(--gold);
-    text-shadow:0 0 30px rgba(255,200,61,.8),0 8px 0 rgba(0,0,0,.4);opacity:0}
-  .count.pop{animation:pop 1s ease-out}
-  @keyframes pop{0%{opacity:0;transform:scale(1.7)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
-  .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
-  .flash.go{animation:flash .45s ease-out}
-  @keyframes flash{0%{opacity:1}100%{opacity:0}}
-
-  /* =========================================================
-     BROADCAST CONSOLE controls (no emoji, no pills)
-     ========================================================= */
-  .console{margin-top:20px;display:flex;align-items:stretch;gap:14px;justify-content:center;flex-wrap:wrap}
+  body{font-family:'Poppins',system-ui,sans-serif;color:#fff;background:var(--night);overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   button:disabled{opacity:.4;cursor:not-allowed}
 
-  /* ON-AIR start key */
-  .onair{
-    position:relative;display:flex;align-items:center;gap:14px;padding:0 30px 0 24px;min-height:64px;
-    background:var(--red);border-radius:6px;color:#fff;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,0,.25), 0 0 0 2px #6d0a14, 0 0 28px rgba(224,27,44,.45);
-  }
-  .onair:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 2px #6d0a14}
-  .onair .dot{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-  .onair:not(:disabled) .dot{animation:blink 1.2s steps(1) infinite}
-  .onair .t{font-family:'Anton';font-size:32px;letter-spacing:3px;line-height:1}
-  .onair .s{font-family:'VT323';font-size:16px;letter-spacing:1px;border:1px solid rgba(255,255,255,.55);padding:0 6px;border-radius:3px;opacity:.9}
+  /* ---------- live camera fills the whole screen ---------- */
+  #video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#05071a;transition:filter .6s ease, transform .6s ease}
+  #video.mirror{transform:scaleX(-1)}
+  body[data-state="idle"] #video{filter:blur(18px) brightness(.55) saturate(1.2)}
 
-  /* segmented deck */
-  .deck{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 10px 24px rgba(0,0,0,.35)}
-  .key{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:9px 18px;min-width:104px;text-align:left;
-    border-right:1px solid rgba(255,200,61,.18);transition:background .12s}
-  .key:last-child{border-right:0}
-  .key:not(:disabled):hover{background:rgba(255,200,61,.08)}
-  .key:not(:disabled):active{background:rgba(255,200,61,.16)}
-  .key .k{font-family:'VT323';font-size:15px;letter-spacing:2px;color:var(--gold);line-height:1}
-  .key .v{font-family:'Anton';font-size:19px;letter-spacing:1px;line-height:1.1;display:flex;align-items:center;gap:7px;white-space:nowrap}
-  .led{width:8px;height:8px;border-radius:50%;background:#3a3f5c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
-  .led.on{background:#3dff7a;box-shadow:0 0 8px #3dff7a}
-  .key .v b{font-weight:400;color:var(--gold)}
+  /* capture window: everything outside is dimmed so guests see exactly what gets photographed */
+  .frame{position:fixed;left:50%;top:calc(50% - 20px);width:var(--fw);aspect-ratio:394/222;transform:translate(-50%,-50%);
+    border-radius:6px;box-shadow:0 0 0 100vmax rgba(7,10,34,.78);outline:2px solid var(--gold);outline-offset:0;
+    transition:opacity .4s, box-shadow .4s;pointer-events:none}
+  body[data-state="idle"] .frame{opacity:0}
+  .frame .c{position:absolute;width:38px;height:38px;border:3px solid #fff}
+  .frame .c1{top:12px;left:12px;border-right:0;border-bottom:0}
+  .frame .c2{top:12px;right:12px;border-left:0;border-bottom:0}
+  .frame .c3{bottom:12px;left:12px;border-right:0;border-top:0}
+  .frame .c4{bottom:12px;right:12px;border-left:0;border-top:0}
+  .frame .hud{position:absolute;font-family:'VT323';font-size:clamp(18px,1.9vw,28px);line-height:1;text-shadow:0 0 6px rgba(0,0,0,.9)}
+  .frame .tl{top:20px;left:62px;display:flex;align-items:center;gap:8px}
+  .frame .tl b{width:12px;height:12px;border-radius:50%;background:#ff2d3d;box-shadow:0 0 10px #ff2d3d;animation:blink 1s steps(1) infinite}
+  .frame .tr{top:20px;right:62px}
+  .frame .bl{bottom:20px;left:62px}
+  .frame .br{bottom:20px;right:62px;color:var(--gold)}
+  .frame .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 4px);border-radius:6px}
+  @keyframes blink{50%{opacity:0}}
 
-  /* flat gold action key */
-  .act{font-family:'Anton';letter-spacing:2px;font-size:26px;padding:12px 34px;border-radius:6px;color:#1a1033;background:var(--gold);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 2px #8a5200}
-  .act:not(:disabled):active{transform:translateY(2px)}
+  /* ---------- top broadcast bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;height:78px;display:flex;align-items:center;gap:14px;padding:0 26px;z-index:20;
+    background:linear-gradient(180deg,rgba(7,10,34,.92),rgba(7,10,34,0))}
+  .topbar img{width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(255,200,61,.4))}
+  .topbar h1{font-family:'Anton';font-weight:400;font-size:30px;letter-spacing:1px;line-height:1;color:var(--gold)}
+  .topbar small{display:block;font-size:11px;font-weight:800;letter-spacing:3px;opacity:.8;margin-top:3px}
+  .topbar .sp{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:2px;padding:5px 10px;border-radius:3px;background:var(--red)}
+  .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
+  .clock{font-family:'VT323';font-size:24px;letter-spacing:1px;opacity:.9}
+  .hostBtn{font-family:'VT323';font-size:18px;letter-spacing:2px;padding:6px 12px;border:1px solid rgba(255,255,255,.2);border-radius:4px;opacity:.55}
+  .hostBtn:hover{opacity:1}
 
-  .hint{margin-top:12px;font-family:'VT323';font-size:18px;letter-spacing:1px;opacity:.7}
+  /* ---------- idle / attract screen ---------- */
+  .attract{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;cursor:pointer;
+    transition:opacity .45s}
+  body:not([data-state="idle"]) .attract{opacity:0;pointer-events:none}
+  .attract img{width:min(26vh,220px);filter:drop-shadow(0 0 30px rgba(255,200,61,.45));animation:float 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .attract h2{font-family:'Anton';font-weight:400;font-size:min(13vh,120px);line-height:.9;letter-spacing:2px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#ff9d1f);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+  .attract .sub{font-weight:800;letter-spacing:6px;font-size:clamp(13px,1.6vw,18px)}
+  .attract .cta{margin-top:18px;font-family:'Anton';font-size:clamp(22px,3vw,34px);letter-spacing:3px;padding:14px 34px;border:2px solid var(--gold);border-radius:6px;
+    color:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.5)}50%{box-shadow:0 0 0 14px rgba(255,200,61,0)}}
+  .attract .note{font-family:'VT323';font-size:22px;letter-spacing:1px;opacity:.75}
 
-  /* ---------- side: strip preview ---------- */
-  .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-top:50px}
-  .side .lbl{font-family:'VT323';font-size:24px;color:var(--gold);letter-spacing:1px}
-  .mini{
-    width:min(22vh,200px);aspect-ratio:466/1398;border-radius:10px;padding:26% 6% 6%;position:relative;
-    background:linear-gradient(180deg,var(--royal),var(--violet));box-shadow:0 0 0 2px rgba(255,200,61,.55),0 14px 30px rgba(0,0,0,.45);
-    display:flex;flex-direction:column;gap:3.5%;
-  }
-  .mini::before{content:"BAHAY NI KITT";position:absolute;top:5%;left:0;right:0;text-align:center;font-family:'Anton';color:var(--gold);font-size:clamp(11px,1.8vh,18px);letter-spacing:1px}
-  .mini .slot{flex:0 0 auto;aspect-ratio:394/222;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;position:relative;
-    display:flex;align-items:center;justify-content:center;font-family:'VT323';font-size:20px;color:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(255,200,61,.5)}
-  .mini .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .mini .foot{flex:1;display:flex;align-items:center;justify-content:center}
-  .mini .foot img{height:70%;max-height:60px}
+  /* ---------- bottom dock ---------- */
+  .dock{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(0deg,rgba(7,10,34,.95) 30%,rgba(7,10,34,0))}
+  body[data-state="idle"] .dock, body[data-state="review"] .dock{opacity:0;pointer-events:none}
+  .dock > div{display:none;align-items:center;gap:22px}
+  body[data-state="ready"] .readyBar, body[data-state="shooting"] .shootBar{display:flex}
+  .readyBar .tip{font-family:'VT323';font-size:24px;letter-spacing:1px;opacity:.85;max-width:240px;text-align:right}
+  .go{display:flex;align-items:center;gap:16px;padding:0 40px 0 30px;height:84px;border-radius:8px;background:var(--red);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -5px 0 rgba(0,0,0,.25), 0 0 0 2px #6d0a14, 0 0 40px rgba(224,27,44,.5)}
+  .go:active{transform:translateY(3px)}
+  .go .dot{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25);animation:blink 1.2s steps(1) infinite}
+  .go .t{font-family:'Anton';font-size:44px;letter-spacing:4px;line-height:1}
+  .go .s{font-family:'VT323';font-size:18px;border:1px solid rgba(255,255,255,.6);padding:0 7px;border-radius:3px}
+  .readyBar .meta{font-family:'VT323';font-size:24px;letter-spacing:1px;opacity:.85;max-width:240px}
+  .readyBar .meta b{color:var(--gold);font-weight:400}
 
-  /* ---------- result ---------- */
-  .overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;gap:44px;padding:24px;
-    background:radial-gradient(circle at 30% 50%,rgba(74,42,156,.85),rgba(5,7,26,.94) 70%);backdrop-filter:blur(6px)}
-  .overlay.show{display:flex}
-  .overlay .strip{height:calc(100vh - 48px);max-width:40vw;border-radius:8px;box-shadow:0 0 0 3px rgba(255,200,61,.6),0 20px 60px rgba(0,0,0,.6);animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
-  @keyframes drop{0%{transform:translateY(-60px) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
-  .overlay .panel{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:420px}
-  .overlay .kicker{font-family:'VT323';font-size:26px;color:var(--gold);letter-spacing:2px}
-  .overlay h2{font-family:'Anton';font-weight:400;font-size:60px;line-height:.95;
+  .shootBar .lbl{font-family:'Anton';font-size:34px;letter-spacing:2px;min-width:170px;text-align:right}
+  .shootBar .lbl span{color:var(--gold)}
+  .thumbs{display:flex;gap:12px}
+  .thumbs i{display:block;width:120px;aspect-ratio:394/222;border-radius:4px;border:2px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.04) center/cover no-repeat;
+    position:relative;transition:transform .3s}
+  .thumbs i.now{border:2px solid var(--gold);box-shadow:0 0 18px rgba(255,200,61,.5)}
+  .thumbs i.done{border:2px solid var(--gold);animation:land .4s ease-out}
+  @keyframes land{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+  /* countdown with draining ring */
+  .count{position:fixed;left:50%;top:calc(50% - 20px);transform:translate(-50%,-50%);z-index:15;width:min(34vh,280px);aspect-ratio:1;display:none;align-items:center;justify-content:center;pointer-events:none}
+  body[data-state="shooting"] .count.on{display:flex}
+  .count svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .count circle{fill:rgba(7,10,34,.45);stroke:rgba(255,255,255,.15);stroke-width:8}
+  .count circle.bar{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+  .count b{font-family:'Anton';font-weight:400;font-size:min(20vh,170px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+  .count b.pop{animation:pop .45s ease-out}
+  @keyframes pop{0%{transform:scale(1.5);opacity:0}100%{transform:scale(1);opacity:1}}
+  .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+  .flash.go2{animation:flash .5s ease-out}
+  @keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+  /* camera message (no permission yet / blocked) */
+  .camMsg{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:12;display:none;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  .camMsg.show{display:flex}
+  .camMsg p{font-weight:700;max-width:440px}
+
+  /* ---------- review: strip comes out of the booth slot ---------- */
+  .review{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;gap:6vw;padding:24px;
+    background:radial-gradient(circle at 35% 45%,rgba(74,42,156,.92),rgba(7,10,34,.97) 70%)}
+  body[data-state="review"] .review{display:flex}
+  .slot{position:relative;padding-top:20px}
+  .slot::before{content:"";position:absolute;top:0;left:-18px;right:-18px;height:20px;border-radius:10px;background:#03040f;
+    box-shadow:inset 0 4px 8px rgba(0,0,0,.9),0 0 0 2px rgba(255,200,61,.5);z-index:2}
+  .slot .mask{overflow:hidden;height:calc(100vh - 110px);aspect-ratio:466/1398}
+  .slot img{display:block;width:100%;border-radius:0 0 8px 8px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(-102%)}
+  .slot img.out{animation:eject 2.2s cubic-bezier(.3,.1,.3,1) forwards}
+  @keyframes eject{0%{transform:translateY(-102%)}70%{transform:translateY(-6%)}85%{transform:translateY(-8%)}100%{transform:translateY(0)}}
+  .rpanel{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:440px}
+  .rpanel .k{font-family:'VT323';font-size:26px;letter-spacing:2px;color:var(--gold)}
+  .rpanel h2{font-family:'Anton';font-weight:400;font-size:clamp(46px,6vw,76px);line-height:.92;
     background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .overlay p{opacity:.85}
-  .timer{font-family:'VT323';font-size:20px;opacity:.7}
+  .rpanel p{opacity:.85}
+  .primary{font-family:'Anton';letter-spacing:3px;font-size:30px;padding:16px 40px;border-radius:8px;color:#1a1033;background:var(--gold);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -5px 0 rgba(0,0,0,.18), 0 0 0 2px #8a5200}
+  .primary:active{transform:translateY(3px)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .ghost{font-family:'Anton';letter-spacing:2px;font-size:20px;padding:12px 22px;border-radius:6px;border:1.5px solid rgba(255,255,255,.3)}
+  .ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .ghost small{font-family:'VT323';font-size:16px;opacity:.7;margin-left:8px;letter-spacing:1px}
+  .bar{width:100%;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}
+  .bar i.run{animation:drain var(--t,60s) linear forwards}
+  @keyframes drain{to{transform:scaleX(0)}}
+  .rpanel .left{font-family:'VT323';font-size:19px;opacity:.65;margin-top:-10px}
+
+  /* ---------- host drawer ---------- */
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:50;background:#0a0e2a;border-left:1px solid var(--line);
+    transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column;padding:26px 24px;gap:18px;overflow:auto}
+  .drawer.open{transform:none;box-shadow:-30px 0 60px rgba(0,0,0,.5)}
+  .drawer h3{font-family:'Anton';font-weight:400;font-size:28px;letter-spacing:1px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+  .drawer h3 button{font-family:'VT323';font-size:18px;color:#fff;opacity:.7;letter-spacing:1px}
+  .opt{display:flex;flex-direction:column;gap:8px}
+  .opt > span{font-family:'VT323';font-size:17px;letter-spacing:2px;color:var(--gold)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .seg button{flex:1;padding:10px 0;font-family:'Anton';font-size:17px;letter-spacing:1px;border-right:1px solid rgba(255,200,61,.2)}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--gold);color:#1a1033}
+  .wide{padding:12px;font-family:'Anton';font-size:18px;letter-spacing:1px;border:1px solid var(--line);border-radius:5px;text-align:left;display:flex;justify-content:space-between}
+  .wide:hover{background:rgba(255,200,61,.08)}
+  .wide b{font-weight:400;color:var(--gold)}
+  .keys{font-family:'VT323';font-size:18px;line-height:1.5;opacity:.75;margin-top:auto}
+  .keys kbd{font-family:inherit;border:1px solid rgba(255,255,255,.35);padding:0 6px;border-radius:3px;margin-right:6px}
+  .scrim{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.4);display:none}
+  .scrim.on{display:block}
 
   /* ---------- gallery ---------- */
-  .gallery{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:rgba(5,7,26,.95);backdrop-filter:blur(6px);padding:24px 28px}
+  .gallery{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:rgba(5,7,26,.97);padding:24px 28px}
   .gallery.show{display:flex}
   .gallery .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
   .gallery .top h2{font-family:'Anton';font-weight:400;font-size:38px;margin-right:auto;color:var(--gold)}
@@ -170,28 +180,32 @@
   .grid figure{position:relative}
   .grid img{width:100%;border-radius:6px;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,200,61,.4),0 6px 16px rgba(0,0,0,.4)}
   .grid figcaption{font-family:'VT323';font-size:18px;opacity:.75;margin-top:4px;text-align:center}
-  .grid .del{position:absolute;top:6px;right:6px;font-family:'VT323';font-size:16px;letter-spacing:1px;padding:2px 8px;border-radius:3px;background:rgba(5,7,26,.8);border:1px solid var(--line);color:#fff}
+  .grid .del{position:absolute;top:6px;right:6px;font-family:'VT323';font-size:16px;letter-spacing:1px;padding:2px 8px;border-radius:3px;background:rgba(5,7,26,.85);border:1px solid var(--line)}
   .empty{font-family:'VT323';font-size:24px;opacity:.8;text-align:center;margin-top:60px}
 
-  /* ---------- phones / portrait ---------- */
+  /* ---------- small screens ---------- */
   @media (max-width:820px), (orientation:portrait){
-    body{overflow:auto}
-    .app{grid-template-columns:1fr;padding:16px}
-    header.brand{position:relative;top:0;left:0;justify-content:center}
-    header.brand h1{font-size:30px}
-    header.brand img{width:52px;height:52px}
-    .stage{padding-top:14px}
-    .monitor{padding:8px;border-radius:14px;max-width:100%}
-    .hud .corner{width:26px;height:26px}
-    .side,#fsBtn,.hint{display:none}
-    .console{flex-direction:column;width:100%}
-    .onair{justify-content:center}
-    .deck{display:grid;grid-template-columns:repeat(3,1fr)}
-    .key{min-width:0;padding:9px 12px;border-bottom:1px solid rgba(255,200,61,.18)}
-    .overlay{flex-direction:column;gap:16px;overflow:auto;justify-content:flex-start}
-    .overlay .strip{height:auto;width:min(70vw,320px);max-width:none}
-    .overlay .panel{align-items:center;text-align:center}
-    .overlay h2{font-size:44px}
+    :root{--fw:92vw}
+    .topbar{height:64px;padding:0 14px}
+    .topbar img{width:40px;height:40px}
+    .topbar h1{font-size:22px}
+    .topbar small,.clock{display:none}
+    .dock{height:190px}
+    .dock > div{flex-direction:column;gap:12px}
+    .readyBar .tip,.readyBar .meta{text-align:center;max-width:none;font-size:20px}
+    .readyBar .meta{display:none}
+    .go{height:70px}
+    .go .t{font-size:36px}
+    .go .s,.ghost small{display:none}
+    .shootBar .lbl{text-align:center;font-size:26px;min-width:0}
+    .thumbs i{width:72px}
+    .frame .hud{font-size:16px}
+    .frame .c{width:22px;height:22px}
+    .frame .tl,.frame .bl{left:40px}.frame .tr,.frame .br{right:40px}
+    .review{flex-direction:column;justify-content:flex-start;overflow:auto;gap:24px}
+    .slot .mask{height:auto;width:min(66vw,300px)}
+    .rpanel{align-items:center;text-align:center}
+    .row{justify-content:center}
   }
   #printArea{display:none}
   @media print{
@@ -202,90 +216,112 @@
   }
 </style>
 </head>
-<body>
-<div class="beams"><i></i><i></i></div>
-<div class="dots"></div>
+<body data-state="idle">
+<video id="video" class="mirror" playsinline autoplay muted></video>
 <div class="flash" id="flash"></div>
 
-<div class="app">
-  <header class="brand">
-    <img src="assets/logo.png" alt="Bahay ni Kitt">
-    <div>
-      <h1>BAHAY NI KITT</h1>
-      <small>Alpha Foxes Photobooth <span class="live">LIVE</span></small>
-    </div>
-  </header>
-
-  <section class="stage">
-    <div class="monitor">
-      <div class="cam" id="cam">
-        <video id="video" class="mirror" playsinline autoplay muted></video>
-        <div class="scan"></div>
-        <div class="hud">
-          <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-          <div class="tl"><b></b>REC</div>
-          <div class="tr" id="hudCam">CAM 01 · CONFESSION ROOM</div>
-          <div class="bl" id="hudClock">--:--:--</div>
-          <div class="br">BAHAY NI KITT</div>
-        </div>
-        <div class="count" id="count">3</div>
-        <div class="msg" id="camMsg">
-          <img src="assets/logo.png" alt="">
-          <div>Kuya Kitt is ready to watch you.</div>
-          <button class="act" id="enableBtn">TURN ON CAMERA</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="console">
-      <button class="onair" id="startBtn" disabled><span class="dot"></span><span class="t">START</span><span class="s">SPACE</span></button>
-      <div class="deck">
-        <button class="key" id="timerBtn"><span class="k">TIMER</span><span class="v" id="timerVal">5 SEC</span></button>
-        <button class="key" id="flipBtn"><span class="k">CAMERA</span><span class="v" id="camVal">FRONT</span></button>
-        <button class="key" id="mirrorBtn"><span class="k">MIRROR</span><span class="v"><i class="led on" id="mirrorLed"></i><span id="mirrorVal">ON</span></span></button>
-        <button class="key" id="soundBtn"><span class="k">SOUND</span><span class="v"><i class="led on" id="soundLed"></i><span id="soundVal">ON</span></span></button>
-        <button class="key" id="galleryBtn"><span class="k">GALLERY</span><span class="v"><b id="gCount">0</b> STRIPS</span></button>
-        <button class="key" id="fsBtn"><span class="k">SCREEN</span><span class="v" id="fsVal">FULL</span></button>
-      </div>
-    </div>
-    <div class="hint">&gt; 4 shots, 1 strip. Strips stay in the gallery on this device.</div>
-  </section>
-
-  <aside class="side">
-    <div class="mini" id="mini">
-      <div class="slot">CAM 1</div><div class="slot">CAM 2</div><div class="slot">CAM 3</div><div class="slot">CAM 4</div>
-      <div class="foot"><img src="assets/badge.png" alt=""></div>
-    </div>
-    <div class="lbl">&gt; your strip_</div>
-  </aside>
+<!-- capture window -->
+<div class="frame" id="frame">
+  <div class="scan"></div>
+  <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div>
+  <div class="hud tl"><b></b>REC</div>
+  <div class="hud tr" id="hudCam">CAM 01 · CONFESSION ROOM</div>
+  <div class="hud bl" id="hudClock">--:--:--</div>
+  <div class="hud br">BAHAY NI KITT</div>
 </div>
 
-<!-- result -->
-<div class="overlay" id="result">
-  <img class="strip" id="stripImg" alt="Your photo strip">
-  <div class="panel">
-    <div class="kicker">&gt; KUYA KITT HAS DECIDED...</div>
-    <h2 id="verdict">SAFE KA, HOUSEMATE!</h2>
-    <p>Your strip is saved in the gallery. Kunin mo na:</p>
-    <button class="act" id="dlBtn">DOWNLOAD STRIP</button>
-    <div class="deck">
-      <button class="key" id="shareBtn"><span class="k">SEND</span><span class="v">SHARE</span></button>
-      <button class="key" id="printBtn"><span class="k">PAPER</span><span class="v">PRINT</span></button>
-      <button class="key" id="againBtn"><span class="k">NEXT</span><span class="v">HOUSEMATES</span></button>
-    </div>
-    <div class="timer" id="autoClose"></div>
+<!-- top bar -->
+<header class="topbar">
+  <img src="assets/logo.png" alt="Bahay ni Kitt">
+  <div><h1>BAHAY NI KITT</h1><small>ALPHA FOXES PHOTOBOOTH</small></div>
+  <div class="sp"></div>
+  <span class="clock" id="dayLbl"></span>
+  <span class="chip">LIVE</span>
+  <button class="hostBtn" id="hostBtn" title="Host controls (H)">HOST</button>
+</header>
+
+<!-- idle / attract -->
+<section class="attract" id="attract">
+  <img src="assets/logo.png" alt="">
+  <h2>BAHAY NI KITT</h2>
+  <div class="sub">ALPHA FOXES PHOTOBOOTH</div>
+  <div class="cta" id="ctaText">TAP TO ENTER THE HOUSE</div>
+  <div class="note">4 shots · 1 strip · press space</div>
+</section>
+
+<div class="camMsg" id="camMsg">
+  <p id="camMsgText">The booth needs the camera.</p>
+  <button class="primary" id="enableBtn">TURN ON CAMERA</button>
+</div>
+
+<!-- countdown -->
+<div class="count" id="count">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="bar" id="ring" cx="50" cy="50" r="44" pathLength="100"/></svg>
+  <b id="countNum">3</b>
+</div>
+
+<!-- bottom dock -->
+<footer class="dock">
+  <div class="readyBar">
+    <div class="tip">&gt; fit everyone inside the gold box</div>
+    <button class="go" id="startBtn"><span class="dot"></span><span class="t">START</span><span class="s">SPACE</span></button>
+    <div class="meta"><b id="metaTimer">5 sec</b> countdown<br>4 photos, 1 strip</div>
   </div>
-</div>
+  <div class="shootBar">
+    <div class="lbl" id="shotLbl">SHOT <span>1</span>/4</div>
+    <div class="thumbs" id="thumbs"><i></i><i></i><i></i><i></i></div>
+  </div>
+</footer>
+
+<!-- review -->
+<section class="review" id="review">
+  <div class="slot"><div class="mask"><img id="stripImg" alt="Your photo strip"></div></div>
+  <div class="rpanel">
+    <div class="k">&gt; KUYA KITT HAS DECIDED...</div>
+    <h2 id="verdict">SAFE KA, HOUSEMATE!</h2>
+    <p>Saved in the booth gallery. Want your own copy?</p>
+    <button class="primary" id="dlBtn">DOWNLOAD STRIP</button>
+    <div class="row">
+      <button class="ghost" id="retakeBtn">RETAKE</button>
+      <button class="ghost" id="shareBtn">SHARE</button>
+      <button class="ghost" id="printBtn">PRINT</button>
+      <button class="ghost" id="doneBtn">DONE<small>SPACE</small></button>
+    </div>
+    <div class="bar"><i id="leftBar"></i></div>
+    <div class="left" id="leftTxt"></div>
+  </div>
+</section>
+
+<!-- host drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <h3>HOST CONTROLS <button id="closeDrawer">CLOSE ✕</button></h3>
+  <div class="opt"><span>COUNTDOWN</span>
+    <div class="seg" id="timerSeg"><button data-v="3">3 SEC</button><button data-v="5" class="on">5 SEC</button><button data-v="10">10 SEC</button></div></div>
+  <div class="opt"><span>CAMERA</span>
+    <div class="seg" id="camSeg"><button data-v="user" class="on">FRONT</button><button data-v="environment">BACK</button></div></div>
+  <div class="opt"><span>MIRROR PHOTOS</span>
+    <div class="seg" id="mirSeg"><button data-v="1" class="on">ON</button><button data-v="0">OFF</button></div></div>
+  <div class="opt"><span>SOUND</span>
+    <div class="seg" id="sndSeg"><button data-v="1" class="on">ON</button><button data-v="0">OFF</button></div></div>
+  <button class="wide" id="galleryBtn">GALLERY <b><span id="gCount">0</span> STRIPS</b></button>
+  <button class="wide" id="fsBtn">FULLSCREEN <b id="fsVal">OFF</b></button>
+  <div class="keys">
+    <div><kbd>SPACE</kbd>enter / start / done</div>
+    <div><kbd>H</kbd>host controls</div>
+    <div><kbd>G</kbd>gallery</div>
+    <div><kbd>F</kbd>fullscreen</div>
+    <div><kbd>ESC</kbd>back</div>
+  </div>
+</aside>
 
 <!-- gallery -->
 <div class="gallery" id="gallery">
   <div class="top">
     <h2>GALLERY <span>// HOUSEMATE ARCHIVE</span></h2>
-    <div class="deck">
-      <button class="key" id="zipBtn"><span class="k">SAVE ALL</span><span class="v" id="zipVal">DOWNLOAD .ZIP</span></button>
-      <button class="key" id="clearBtn"><span class="k">DELETE</span><span class="v">CLEAR ALL</span></button>
-      <button class="key" id="closeGal"><span class="k">ESC</span><span class="v">CLOSE</span></button>
-    </div>
+    <button class="ghost" id="zipBtn">DOWNLOAD ALL .ZIP</button>
+    <button class="ghost" id="clearBtn">CLEAR ALL</button>
+    <button class="ghost" id="closeGal">CLOSE<small>ESC</small></button>
   </div>
   <div class="grid" id="grid"></div>
 </div>
@@ -296,14 +332,14 @@
 <script>
 /* =========================================================
    BAHAY NI KITT — Alpha Foxes Photobooth (CSC-SOC Year-End Party)
+   flow: idle (attract) → ready (frame up) → shooting → review → idle
    ========================================================= */
 const $ = id => document.getElementById(id);
 const video = $('video');
-
 const logoImg = new Image(); logoImg.src = 'assets/logo.png';
 const badge = new Image(); badge.src = 'assets/badge.png';
 
-/* ---------- strip geometry (466 x 1398 design grid, exported at 1200 x 3600) ---------- */
+/* strip geometry (466 x 1398 design grid, exported at 1200 x 3600) */
 const BASE_W = 466, BASE_H = 1398;
 const OUT_W = 1200;
 const S = OUT_W / BASE_W;
@@ -311,52 +347,55 @@ const SLOT_W = 394, SLOT_H = 222;
 const SLOTS = [176, 414, 652, 890].map(y => ({ x: 36, y, w: SLOT_W, h: SLOT_H }));
 const PHOTO_ASPECT = SLOT_W / SLOT_H;
 const SHOTS = 4;
-const TIMERS = [3, 5, 10];
 const VERDICTS = ['SAFE KA, HOUSEMATE!', 'HINDI KA EVICTED!', 'BIG WINNER VIBES!', 'KUYA KITT APPROVES!'];
+const READY_TIMEOUT = 45;   // seconds on the ready screen before going back to idle
+const REVIEW_TIMEOUT = 60;  // seconds on the review screen before going back to idle
 
-const state = { stream: null, facing: 'user', mirror: true, sound: true, timer: 5, busy: false, photos: [], times: [], lastBlob: null, lastName: '', autoTimer: null };
+const state = { stream: null, facing: 'user', mirror: true, sound: true, timer: 5,
+  photos: [], times: [], lastBlob: null, lastName: '', lastId: null, idleTimer: null, reviewTimer: null };
+
+/* ---------- screen state ---------- */
+const getState = () => document.body.dataset.state;
+function setState(s){
+  document.body.dataset.state = s;
+  clearTimeout(state.idleTimer); clearInterval(state.reviewTimer);
+  if (s === 'ready') state.idleTimer = setTimeout(() => getState() === 'ready' && setState('idle'), READY_TIMEOUT * 1000);
+}
 
 /* ---------- dates ---------- */
 const p2 = n => String(n).padStart(2, '0');
 const stampDate = (d = new Date()) => `${p2(d.getMonth() + 1)}.${p2(d.getDate())}.${d.getFullYear()}`;
 const stampTime = (d = new Date()) => `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
 function dayLabel(d = new Date()){
-  // party runs Dec 21–22: Day 1 / Day 2
   if (d.getMonth() === 11 && d.getDate() === 21) return 'DAY 1';
   if (d.getMonth() === 11 && d.getDate() === 22) return 'DAY 2';
   return stampDate(d);
 }
-const tickClock = () => { $('hudClock').textContent = `${dayLabel()} · ${stampTime()}`; };
-setInterval(tickClock, 1000); tickClock();
+const tick = () => { $('hudClock').textContent = `${dayLabel()} · ${stampTime()}`; $('dayLbl').textContent = `${dayLabel()} · ${stampTime().slice(0, 5)}`; };
+setInterval(tick, 1000); tick();
 
 /* ---------- camera ---------- */
 async function startCamera(){
   if (state.stream) state.stream.getTracks().forEach(t => t.stop());
-  if (!navigator.mediaDevices?.getUserMedia){ showCamMsg('This browser can\'t use the camera. Open the site in Chrome or Safari (https).'); return; }
+  if (!navigator.mediaDevices?.getUserMedia){ camMsg('This browser can\'t use the camera. Open the site in Chrome (https).', false); return false; }
   try{
     state.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-    video.srcObject = state.stream;
-    await video.play();
-    $('camMsg').classList.add('hidden');
-    $('startBtn').disabled = false;
+    video.srcObject = state.stream; await video.play();
+    $('camMsg').classList.remove('show');
     applyMirror();
+    return true;
   }catch(err){
     console.error(err);
-    showCamMsg('Camera blocked. Allow camera access in the address bar, then retry.', true);
+    camMsg('Camera blocked. Allow camera access in the address bar, then try again.', true);
+    return false;
   }
 }
-function showCamMsg(text, retry){
-  const m = $('camMsg');
-  m.classList.remove('hidden');
-  m.innerHTML = `<img src="assets/logo.png" alt=""><div>${text}</div>` + (retry ? '<button class="act" id="retryBtn">RETRY</button>' : '');
-  if (retry) $('retryBtn').onclick = startCamera;
-  $('startBtn').disabled = true;
+function camMsg(text, btn){
+  $('camMsgText').textContent = text;
+  $('enableBtn').style.display = btn ? '' : 'none';
+  $('camMsg').classList.add('show');
 }
-function applyMirror(){
-  video.classList.toggle('mirror', state.mirror);
-  $('mirrorVal').textContent = state.mirror ? 'ON' : 'OFF';
-  $('mirrorLed').classList.toggle('on', state.mirror);
-}
+function applyMirror(){ video.classList.toggle('mirror', state.mirror); }
 function grabFrame(){
   const vw = video.videoWidth, vh = video.videoHeight;
   let sw = vw, sh = vw / PHOTO_ASPECT;
@@ -385,53 +424,80 @@ function shutter(){
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
   const s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = .5; s.connect(g).connect(a.destination); s.start();
 }
-function fanfare(){
-  if (!state.sound) return;
-  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .18), i * 110));
-}
+function fanfare(){ if (state.sound) [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .18), i * 110)); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- session ---------- */
+/* ---------- flow ---------- */
+async function enterHouse(){
+  audio();
+  if (!state.stream && !(await startCamera())) return;
+  setState('ready');
+}
+
 async function runSession(){
-  if (state.busy || !state.stream) return;
-  state.busy = true; state.photos = []; state.times = [];
-  resetMini(); toggleControls(true);
-  const secs = state.timer, count = $('count');
+  if (getState() !== 'ready' || !state.stream) return;
+  setState('shooting');
+  state.photos = []; state.times = [];
+  const thumbs = [...$('thumbs').children];
+  thumbs.forEach(t => { t.className = ''; t.style.backgroundImage = ''; });
+  const ring = $('ring'), num = $('countNum'), count = $('count');
 
   for (let i = 0; i < SHOTS; i++){
     $('hudCam').textContent = `CAM 0${i + 1} · SHOT ${i + 1}/${SHOTS}`;
-    for (let s = secs; s >= 1; s--){
-      count.textContent = s;
-      count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
+    $('shotLbl').innerHTML = `SHOT <span>${i + 1}</span>/${SHOTS}`;
+    thumbs[i].classList.add('now');
+    count.classList.add('on');
+    for (let s = state.timer; s >= 1; s--){
+      num.textContent = s; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+      ring.style.transition = 'none'; ring.style.strokeDashoffset = 100 - (s / state.timer) * 100; void ring.offsetWidth;
+      ring.style.transition = 'stroke-dashoffset 1s linear'; ring.style.strokeDashoffset = 100 - ((s - 1) / state.timer) * 100;
       beep(s === 1 ? 1200 : 700);
       await sleep(1000);
     }
-    count.classList.remove('pop');
+    count.classList.remove('on');
     const frame = grabFrame();
     shutter();
-    const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    const f = $('flash'); f.classList.remove('go2'); void f.offsetWidth; f.classList.add('go2');
     state.photos.push(frame); state.times.push(new Date());
-    fillMini(i, frame);
-    await sleep(i < SHOTS - 1 ? 1200 : 500);
+    thumbs[i].className = 'done';
+    thumbs[i].style.backgroundImage = `url(${frame.toDataURL('image/jpeg', .6)})`;
+    await sleep(i < SHOTS - 1 ? 1300 : 700);
   }
   $('hudCam').textContent = 'CAM 01 · CONFESSION ROOM';
   const strip = await drawStrip(state.photos, state.times);
-  await showResult(strip);
-  fanfare();
-  toggleControls(false);
-  state.busy = false;
-}
-function toggleControls(dis){ ['startBtn','timerBtn','flipBtn','mirrorBtn','galleryBtn'].forEach(id => $(id).disabled = dis); }
-function resetMini(){ document.querySelectorAll('#mini .slot').forEach((s, i) => s.innerHTML = `CAM ${i + 1}`); }
-function fillMini(i, canvas){
-  const slot = document.querySelectorAll('#mini .slot')[i];
-  const img = new Image(); img.src = canvas.toDataURL('image/jpeg', .7);
-  slot.innerHTML = ''; slot.appendChild(img);
+  await showReview(strip);
 }
 
-/* =========================================================
-   STRIP RENDERER — "Bahay ni Kitt" TV look
-   ========================================================= */
+async function showReview(canvas){
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .93));
+  const url = URL.createObjectURL(blob), now = new Date();
+  state.lastBlob = blob;
+  state.lastName = `BahayNiKitt_AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${stampTime(now).replace(/:/g, '')}.jpg`;
+  const img = $('stripImg'); img.classList.remove('out'); img.src = url; $('printImg').src = url;
+  $('verdict').textContent = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
+  $('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [new File([blob], 'x.jpg', { type: 'image/jpeg' })] })) ? '' : 'none';
+  setState('review');
+  void img.offsetWidth; img.classList.add('out');
+  fanfare();
+  state.lastId = await saveStrip(state.lastName, blob);
+  startReviewTimer();
+}
+function startReviewTimer(){
+  clearInterval(state.reviewTimer);
+  let left = REVIEW_TIMEOUT;
+  const bar = $('leftBar'); bar.classList.remove('run'); void bar.offsetWidth;
+  bar.style.setProperty('--t', REVIEW_TIMEOUT + 's'); bar.classList.add('run');
+  const t = () => { $('leftTxt').textContent = `> next housemates in ${left}s`; if (left-- <= 0) finish(); };
+  t(); state.reviewTimer = setInterval(t, 1000);
+}
+function finish(){ setState('idle'); }
+async function retake(){
+  if (state.lastId != null){ try{ await tx('readwrite', st => st.delete(state.lastId)); }catch(e){} refreshCount(); }
+  state.lastId = null;
+  setState('ready');
+}
+
+/* ===================== strip renderer (unchanged design) ===================== */
 function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 function roundRect(ctx, x, y, w, h, r){
   ctx.beginPath();
@@ -586,25 +652,8 @@ async function drawStrip(photos, times = []){
   return c;
 }
 
-/* ---------- result ---------- */
-const canvasToBlob = c => new Promise(r => c.toBlob(r, 'image/jpeg', .93));
-async function showResult(canvas){
-  const blob = await canvasToBlob(canvas), url = URL.createObjectURL(blob), now = new Date();
-  state.lastBlob = blob;
-  state.lastName = `BahayNiKitt_AlphaFoxes_${stampDate(now).replace(/\./g, '-')}_${stampTime(now).replace(/:/g, '')}.jpg`;
-  $('stripImg').src = url; $('printImg').src = url;
-  $('verdict').textContent = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
-  $('result').classList.add('show');
-  $('shareBtn').style.display = (navigator.canShare && navigator.canShare({ files: [new File([blob], 'x.jpg', { type: 'image/jpeg' })] })) ? '' : 'none';
-  await saveStrip(state.lastName, blob);
-  startAutoClose();
-}
-function closeResult(){ $('result').classList.remove('show'); clearInterval(state.autoTimer); resetMini(); }
-function startAutoClose(){
-  let left = 90; clearInterval(state.autoTimer);
-  const tick = () => { $('autoClose').textContent = `> back to the camera in ${left}s`; if (left-- <= 0) closeResult(); };
-  tick(); state.autoTimer = setInterval(tick, 1000);
-}
+
+/* ---------- helpers ---------- */
 function download(blob, name){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -626,17 +675,22 @@ async function tx(mode, fn){
     t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error);
   });
 }
-async function saveStrip(name, blob){ try{ await tx('readwrite', st => st.add({ name, blob, at: Date.now() })); }catch(e){ console.warn(e); } refreshCount(); }
+async function saveStrip(name, blob){
+  let id = null;
+  try{ id = await tx('readwrite', st => st.add({ name, blob, at: Date.now() })); }catch(e){ console.warn(e); }
+  refreshCount(); return id;
+}
 async function allStrips(){ try{ return await tx('readonly', st => st.getAll()); }catch(e){ return []; } }
 async function refreshCount(){ $('gCount').textContent = (await allStrips()).length; }
 async function openGallery(){
+  closeDrawer();
   const items = (await allStrips()).reverse(), grid = $('grid'); grid.innerHTML = '';
   if (!items.length) grid.innerHTML = '<div class="empty">&gt; wala pang housemates dito. go take some!</div>';
   items.forEach(it => {
     const fig = document.createElement('figure');
     const img = new Image(); img.src = URL.createObjectURL(it.blob); img.title = 'Download'; img.onclick = () => download(it.blob, it.name);
     const cap = document.createElement('figcaption'); cap.textContent = `${dayLabel(new Date(it.at))} · ${stampTime(new Date(it.at)).slice(0, 5)}`;
-    const del = document.createElement('button'); del.className = 'del'; del.textContent = 'DEL'; del.title = 'Delete';
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = 'DEL';
     del.onclick = async () => { if (confirm('Delete this strip?')){ await tx('readwrite', st => st.delete(it.id)); openGallery(); refreshCount(); } };
     fig.append(img, cap, del); grid.appendChild(fig);
   });
@@ -646,51 +700,70 @@ async function zipAll(){
   const items = await allStrips();
   if (!items.length) return alert('No strips yet.');
   if (!window.JSZip) return alert('ZIP tool didn\'t load. Tap each strip to download instead.');
-  $('zipBtn').disabled = true; $('zipVal').textContent = 'ZIPPING...';
+  const b = $('zipBtn'); b.disabled = true; b.textContent = 'ZIPPING...';
   const zip = new JSZip(); items.forEach(it => zip.file(it.name, it.blob));
   download(await zip.generateAsync({ type: 'blob' }), `BahayNiKitt_AlphaFoxes_${stampDate().replace(/\./g, '-')}.zip`);
-  $('zipBtn').disabled = false; $('zipVal').textContent = 'DOWNLOAD .ZIP';
+  b.disabled = false; b.textContent = 'DOWNLOAD ALL .ZIP';
 }
 
+/* ---------- host drawer ---------- */
+function openDrawer(){ if (getState() === 'shooting') return; $('drawer').classList.add('open'); $('scrim').classList.add('on'); }
+function closeDrawer(){ $('drawer').classList.remove('open'); $('scrim').classList.remove('on'); }
+function seg(id, onPick){
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...el.children].forEach(x => x.classList.toggle('on', x === b));
+    onPick(b.dataset.v);
+  });
+}
+const setSeg = (id, v) => [...$(id).children].forEach(x => x.classList.toggle('on', x.dataset.v === v));
+seg('timerSeg', v => { state.timer = +v; $('metaTimer').textContent = `${v} sec`; });
+seg('camSeg', v => { state.facing = v; state.mirror = v === 'user'; setSeg('mirSeg', state.mirror ? '1' : '0'); startCamera(); });
+seg('mirSeg', v => { state.mirror = v === '1'; applyMirror(); });
+seg('sndSeg', v => { state.sound = v === '1'; });
+const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+document.addEventListener('fullscreenchange', () => { $('fsVal').textContent = document.fullscreenElement ? 'ON' : 'OFF'; });
+
 /* ---------- wire up ---------- */
-$('enableBtn').onclick = startCamera;
-$('startBtn').onclick = () => { audio(); runSession(); };
-$('timerBtn').onclick = () => {
-  state.timer = TIMERS[(TIMERS.indexOf(state.timer) + 1) % TIMERS.length];
-  $('timerVal').textContent = `${state.timer} SEC`;
-};
-$('flipBtn').onclick = () => {
-  state.facing = state.facing === 'user' ? 'environment' : 'user';
-  state.mirror = state.facing === 'user';
-  $('camVal').textContent = state.facing === 'user' ? 'FRONT' : 'BACK';
-  startCamera();
-};
-$('mirrorBtn').onclick = () => { state.mirror = !state.mirror; applyMirror(); };
-$('soundBtn').onclick = () => {
-  state.sound = !state.sound;
-  $('soundVal').textContent = state.sound ? 'ON' : 'OFF';
-  $('soundLed').classList.toggle('on', state.sound);
-};
-$('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-document.addEventListener('fullscreenchange', () => { $('fsVal').textContent = document.fullscreenElement ? 'EXIT' : 'FULL'; });
+$('attract').onclick = enterHouse;
+$('enableBtn').onclick = e => { e.stopPropagation(); enterHouse(); };
+$('startBtn').onclick = runSession;
+$('dlBtn').onclick = () => { state.lastBlob && download(state.lastBlob, state.lastName); startReviewTimer(); };
+$('shareBtn').onclick = async () => { try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Bahay ni Kitt Photobooth' }); }catch(e){} };
+$('printBtn').onclick = () => window.print();
+$('retakeBtn').onclick = retake;
+$('doneBtn').onclick = finish;
+$('review').addEventListener('pointerdown', e => { if (!e.target.closest('#doneBtn,#retakeBtn')) startReviewTimer(); });
+$('hostBtn').onclick = openDrawer;
+$('closeDrawer').onclick = closeDrawer;
+$('scrim').onclick = closeDrawer;
 $('galleryBtn').onclick = openGallery;
+$('fsBtn').onclick = toggleFs;
 $('closeGal').onclick = () => $('gallery').classList.remove('show');
 $('zipBtn').onclick = zipAll;
 $('clearBtn').onclick = async () => { if (confirm('Delete ALL strips on this device? Download them first if you need them.')){ await tx('readwrite', st => st.clear()); openGallery(); refreshCount(); } };
-$('dlBtn').onclick = () => state.lastBlob && download(state.lastBlob, state.lastName);
-$('shareBtn').onclick = async () => { try{ await navigator.share({ files: [new File([state.lastBlob], state.lastName, { type: 'image/jpeg' })], title: 'Bahay ni Kitt Photobooth' }); }catch(e){} };
-$('printBtn').onclick = () => window.print();
-$('againBtn').onclick = closeResult;
-$('result').addEventListener('pointerdown', () => startAutoClose());
+
 document.addEventListener('keydown', e => {
-  if (e.code === 'Space' || e.code === 'Enter'){
-    if ($('gallery').classList.contains('show')) return;
-    e.preventDefault();
-    if ($('result').classList.contains('show')) closeResult();
-    else if (!state.busy){ audio(); runSession(); }
+  const galleryOpen = $('gallery').classList.contains('show'), drawerOpen = $('drawer').classList.contains('open');
+  if (e.code === 'Escape'){
+    if (galleryOpen) return $('gallery').classList.remove('show');
+    if (drawerOpen) return closeDrawer();
+    if (getState() === 'review' || getState() === 'ready') return finish();
   }
-  if (e.code === 'Escape'){ $('gallery').classList.remove('show'); if ($('result').classList.contains('show')) closeResult(); }
+  if (galleryOpen || drawerOpen) return;
+  if (e.code === 'Space' || e.code === 'Enter'){
+    e.preventDefault();
+    const s = getState();
+    if (s === 'idle') enterHouse();
+    else if (s === 'ready') runSession();
+    else if (s === 'review') finish();
+  }
+  if (e.key === 'h' || e.key === 'H') openDrawer();
+  if (e.key === 'g' || e.key === 'G') openGallery();
+  if (e.key === 'f' || e.key === 'F') toggleFs();
 });
+
 refreshCount();
 navigator.permissions?.query({ name: 'camera' }).then(p => { if (p.state === 'granted') startCamera(); }).catch(() => {});
 
